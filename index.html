@@ -1,1 +1,1542 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="en">
+<!--
+  The Great Island Maker Quest: Christmas Edition
+  Self-paced family maker curriculum (Explorer / Builder / Innovator paths)
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Great Island Maker Quest: Christmas Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,400..800,50..100&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F2F6F4;
+  --surface:#FFFFFF;
+  --surface-2:#E4EEEB;
+  --ink:#142A21;
+  --ink-soft:#43584F;
+  --spruce:#1E4D3B;
+  --spruce-strong:#143A2C;
+  --on-spruce:#F2F6F4;
+  --cranberry:#A3223A;
+  --cranberry-soft:#F6E2E5;
+  --gold:#8A6212;
+  --candle:#E9B949;
+  --frost:#D5E6EA;
+  --line:#C4D4CE;
+  --tag:#FFF9EA;
+  --tag-edge:#D9C089;
+  --focus:#A3223A;
+  --tree:#1E4D3B;
+  --tree-dark:#143A2C;
+  --shadow:0 1px 0 rgba(20,42,33,.08), 0 8px 24px -12px rgba(20,42,33,.25);
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-s:6px;
+  --radius-m:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0D1B16;
+    --surface:#14271F;
+    --surface-2:#1B3229;
+    --ink:#EAF1ED;
+    --ink-soft:#A9BDB4;
+    --spruce:#7CC4A0;
+    --spruce-strong:#1F4A39;
+    --on-spruce:#EAF1ED;
+    --cranberry:#F0707F;
+    --cranberry-soft:#3A1A20;
+    --gold:#EBC266;
+    --candle:#E9B949;
+    --frost:#1C3640;
+    --line:#2C463B;
+    --tag:#221F14;
+    --tag-edge:#5E5131;
+    --focus:#F0707F;
+    --tree:#2B6A4E;
+    --tree-dark:#1D4A37;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+img,svg{display:block;max-width:100%}
+a{color:var(--cranberry)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--spruce-strong);color:var(--on-spruce);border-bottom:3px solid var(--cranberry)}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.wordmark{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;color:inherit;text-decoration:none;line-height:1.1;font-variation-settings:"SOFT" 100}
+.wordmark small{display:block;font-family:var(--body);font-weight:400;font-size:.75rem;opacity:.8;letter-spacing:0}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:999px;font-size:.95rem}
+.nav a[aria-current="page"]{background:rgba(255,255,255,.14)}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.who{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font-size:.95rem}
+.who .dot{width:20px;height:20px;border-radius:50%}
+@media (max-width:640px){
+  .bar-in{flex-wrap:wrap}
+  .nav{width:100%;justify-content:space-between;margin-left:0}
+  .nav a{padding:6px 8px;font-size:.9rem}
+}
+
+/* ---------- Layout ---------- */
+main{max-width:1080px;margin:0 auto;padding:24px 16px 64px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.read{max-width:720px}
+h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 60;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2rem,6vw,3.25rem);font-weight:700}
+h2{font-size:clamp(1.45rem,3.6vw,1.85rem);font-weight:650;margin-top:2.25rem;margin-bottom:.75rem}
+h3{font-size:1.2rem;font-weight:650;margin-bottom:.4rem}
+p{margin:.5rem 0 1rem}
+.lede{font-size:1.15rem;color:var(--ink-soft);max-width:62ch}
+.muted{color:var(--ink-soft)}
+.small{font-size:.92rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--surface-2);padding:1px 6px;border-radius:4px;word-break:break-word}
+ul.plain{list-style:none;padding:0;margin:0}
+.prose ul{padding-left:1.2rem;margin:.25rem 0 1rem}
+.prose li{margin:.25rem 0}
+hr.rule{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--cranberry);color:#fff;min-height:44px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;filter:none}
+.btn.sm{padding:6px 14px;min-height:36px;font-size:.92rem}
+@media (prefers-color-scheme: dark){ .btn{color:#1a0b0e} }
+
+/* ---------- Picker ---------- */
+.hero{position:relative;overflow:hidden;border-radius:var(--radius-m);background:var(--spruce-strong);color:var(--on-spruce);padding:40px 24px 120px;margin-bottom:28px}
+.hero h1{max-width:14ch;font-variation-settings:"SOFT" 100;font-size:clamp(2.3rem,7.5vw,4.25rem);font-weight:800}
+.hero .ed{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--candle);margin:.25rem 0 1rem}
+.hero p{max-width:52ch;opacity:.92}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .drift{position:absolute;left:0;right:0;bottom:-1px;height:90px;width:100%}
+.hero > *:not(canvas):not(.drift){position:relative}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.path{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--radius-m);padding:20px 20px 18px 84px;cursor:pointer;min-height:132px;box-shadow:var(--shadow);transition:border-color .15s, transform .15s}
+.path:hover{border-color:var(--ink-soft)}
+.path:active{transform:translateY(1px)}
+.path .orn{position:absolute;left:18px;top:22px;width:50px;height:62px}
+.path strong{font-family:var(--display);font-size:1.45rem;font-weight:700;display:block;line-height:1.1}
+.path .grade{display:block;color:var(--ink-soft);font-size:.95rem;margin:2px 0 8px}
+.path .desc{display:block;font-size:.98rem}
+.path .prog{display:block;margin-top:10px;font-size:.88rem;color:var(--gold);font-weight:700}
+
+/* ---------- Map ---------- */
+.map{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:32px;align-items:start}
+@media (max-width:800px){.map{grid-template-columns:1fr}}
+.tree-wrap{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px 16px 12px}
+@media (max-width:800px){.tree-wrap{position:static;max-width:380px;margin:0 auto;width:100%}}
+.tree-wrap figcaption{text-align:center;font-size:.95rem;color:var(--ink-soft);margin-top:6px}
+.tree a{cursor:pointer}
+.tree .orn-empty circle.body{fill:var(--surface);stroke:var(--candle);stroke-width:2;stroke-dasharray:4 3}
+.tree .orn-empty text{fill:var(--ink-soft)}
+.tree .orn-lit circle.body{stroke:rgba(0,0,0,.15);stroke-width:1}
+.tree .orn-lit text{fill:#fff}
+.tree text{font-family:var(--body);font-weight:700;font-size:13px;text-anchor:middle;dominant-baseline:central}
+.tree a:focus-visible circle.body{stroke:var(--focus);stroke-width:3;stroke-dasharray:none}
+.tree .glow{opacity:0}
+.tree .orn-lit .glow{opacity:.55}
+.tree .star-on{fill:var(--candle)}
+.tree .star-off{fill:none;stroke:var(--candle);stroke-width:2;stroke-dasharray:4 3}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tree .just-lit{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+.tree .star-on.twinkle{animation:twinkle 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tree .just-lit,.tree .star-on.twinkle{animation:none}}
+
+.mlist{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.mrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:var(--radius-s)}
+.mrow:hover{background:var(--surface-2)}
+.mrow .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px dashed var(--candle);color:var(--ink-soft)}
+.mrow .n.lit{border:0;color:#fff}
+.mrow .t{font-family:var(--display);font-weight:650;font-size:1.15rem;line-height:1.2}
+.mrow .s{display:block;font-size:.95rem;color:var(--ink-soft);margin-top:2px}
+.mrow .p{font-size:.85rem;color:var(--ink-soft);text-align:right;white-space:nowrap}
+.mrow .p b{display:block;color:var(--gold)}
+.meter{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:6px;width:72px;margin-left:auto}
+.meter i{display:block;height:100%;background:var(--spruce)}
+
+/* ---------- Mission ---------- */
+.mhead{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.mhead .num{font-family:var(--display);font-style:italic;color:var(--cranberry);font-size:1.1rem}
+.mhead h1{font-size:clamp(2rem,6vw,3rem);margin-top:2px}
+.mhead .icon{width:72px;height:72px}
+.story{font-size:1.15rem;max-width:62ch;margin-top:1.25rem}
+.badge-line{font-size:.95rem;color:var(--ink-soft)}
+.badge-line b{color:var(--gold)}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.jump a{font-size:.9rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:4px 12px;border-radius:999px;background:var(--surface)}
+.jump a:hover{border-color:var(--ink-soft)}
+
+.why{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.why li{padding-left:28px;position:relative}
+.why li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;transform:rotate(45deg);background:var(--candle);border-radius:2px}
+
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:9px 6px;border-radius:var(--radius-s);cursor:pointer}
+.check:hover{background:var(--surface-2)}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--ink-soft);border-radius:6px;display:grid;place-items:center;cursor:pointer;background:var(--surface)}
+.check input:checked{background:var(--spruce);border-color:var(--spruce)}
+.check input:checked::after{content:"";width:6px;height:12px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked + span{color:var(--ink-soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 28px}
+
+.ptags{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle;margin-left:4px}
+.ptag{font-size:.75rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1.5px solid var(--pc,var(--line));color:var(--ink-soft);background:transparent;white-space:nowrap}
+.ptag.all{border-color:var(--line)}
+.ptag.mine{background:var(--pc);border-color:var(--pc);color:#fff}
+.check.not-mine > span{color:var(--ink-soft)}
+.check.not-mine{opacity:.72}
+.modepick{margin:18px 0 4px;padding:16px;border:1.5px solid var(--line);border-radius:var(--radius-m);background:var(--surface)}
+.modepick h3{margin-bottom:10px}
+.modeopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.modeopt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:var(--radius-s);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.modeopt strong{font-family:var(--display);font-size:1.1rem}
+.modeopt span{font-size:.92rem;color:var(--ink-soft)}
+.modeopt.on{border-color:var(--cranberry);background:var(--cranberry-soft)}
+.modeopt.on strong::before{content:"✓ ";color:var(--cranberry)}
+/* The gift tag: the path challenge */
+.tagw{position:relative;margin:20px 0 8px 22px}
+.tagf{filter:drop-shadow(1.5px 0 0 var(--tag-edge)) drop-shadow(-1.5px 0 0 var(--tag-edge)) drop-shadow(0 1.5px 0 var(--tag-edge)) drop-shadow(0 -1.5px 0 var(--tag-edge)) drop-shadow(0 10px 14px rgba(20,42,33,.18))}
+.tag{position:relative;background:var(--tag);padding:22px 22px 18px 58px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 calc(100% - 34px),0 34px);border-radius:0 var(--radius-m) var(--radius-m) 0}
+.tag .hole{position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--tag-edge)}
+.tagw .string{position:absolute;left:-26px;top:50%;width:52px;height:2px;background:var(--cranberry);transform-origin:right center;transform:rotate(-14deg);z-index:1;margin-top:-1px}
+@media (max-width:560px){.tagw{margin-left:4px}.tagw .string{display:none}.tag{padding-left:46px;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px),0 24px)}.tag .hole{left:12px;width:13px;height:13px;margin-top:-6.5px}}
+.tag .who-for{font-family:var(--display);font-style:italic;color:var(--cranberry);font-size:1.05rem}
+.tag h3{font-size:1.35rem;margin:.1rem 0 .6rem}
+.tag ol{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.tag ol .check .stepn{font-family:var(--display);font-weight:700;color:var(--gold);min-width:1.2em}
+.tag .stretch{margin-top:12px;padding-top:12px;border-top:1px dashed var(--tag-edge);font-size:.98rem}
+.tag .stretch b{color:var(--cranberry)}
+.tag-progress{font-size:.9rem;color:var(--ink-soft);margin-top:10px}
+
+details.peek{margin-top:14px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface)}
+details.peek summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none}
+details.peek summary::-webkit-details-marker{display:none}
+details.peek summary::before{content:"+";display:inline-block;width:1.2em;color:var(--cranberry)}
+details.peek[open] summary::before{content:"–"}
+details.peek .in{padding:0 16px 14px}
+details.peek .alt{margin-top:10px}
+details.peek .alt h4{margin:.6rem 0 .25rem;font-family:var(--display);font-size:1.05rem}
+
+.flow{list-style:none;padding:0;margin:0;position:relative}
+.flow li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:8px 0}
+.flow .k{font-family:var(--display);font-weight:700;color:var(--cranberry);font-size:1.2rem}
+.flow .min{font-size:.85rem;color:var(--ink-soft);white-space:nowrap}
+
+.guide{display:grid;gap:10px}
+.guide details{border-left:3px solid var(--spruce);background:var(--surface);border-radius:0 var(--radius-s) var(--radius-s) 0}
+.guide summary{cursor:pointer;padding:12px 16px;font-family:var(--display);font-weight:650;font-size:1.1rem}
+.guide .in{padding:0 18px 12px}
+.guide .in ul{padding-left:1.2rem;margin:.2rem 0 .8rem}
+.guide .in li{margin:.25rem 0}
+.guide .in h4{margin:.6rem 0 .2rem;font-size:1rem}
+
+.callout{border-radius:var(--radius-s);padding:14px 16px;margin:14px 0;background:var(--frost);border-left:4px solid var(--spruce)}
+.callout.warn{background:var(--cranberry-soft);border-left-color:var(--cranberry)}
+.callout h3{font-size:1.05rem;margin-bottom:.25rem}
+.callout p:last-child{margin-bottom:0}
+
+/* Calculators */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;margin:12px 0}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.calc label{display:block;font-size:.88rem;color:var(--ink-soft);margin-bottom:4px}
+.calc input,.calc select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--bg);min-height:44px}
+.calc .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.calc .out div{font-size:.88rem;color:var(--ink-soft)}
+.calc .out b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--ink);font-weight:700;line-height:1.2}
+.calc .note{font-size:.9rem;color:var(--ink-soft);margin:10px 0 0}
+
+/* AI prompts */
+.prompts{display:grid;gap:12px}
+.prompt{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 16px 14px 16px}
+.prompt p{margin:0 0 10px;font-size:1rem}
+.prompt .copy{font-size:.85rem}
+.verify{background:var(--surface-2);border-radius:var(--radius-m);padding:16px 18px;margin-top:16px}
+.verify h3{margin-bottom:.4rem}
+
+/* Logbook */
+.log{display:grid;gap:14px}
+.log label{display:block;font-weight:700;margin-bottom:4px}
+.log label span{font-weight:400;color:var(--ink-soft);font-size:.92rem}
+textarea{width:100%;min-height:92px;padding:12px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--surface);resize:vertical;line-height:1.5}
+textarea:focus{border-color:var(--spruce);outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--spruce) 30%, transparent)}
+
+.earn{margin-top:28px;padding:22px;border-radius:var(--radius-m);background:var(--spruce-strong);color:var(--on-spruce);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.earn svg{width:64px;height:80px}
+.earn h3{font-size:1.3rem}
+.earn p{margin:.2rem 0 .8rem;opacity:.9}
+.earn .btn.ghost{color:var(--on-spruce);border-color:rgba(255,255,255,.4)}
+@media (max-width:520px){.earn{grid-template-columns:1fr}}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+/* Footer */
+footer{max-width:1080px;margin:0 auto;padding:18px 16px 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-soft);display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+footer .save{display:inline-flex;align-items:center;gap:6px}
+footer .save i{width:9px;height:9px;border-radius:50%;background:var(--candle);display:inline-block}
+footer .save.ok i{background:var(--spruce)}
+footer .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Dialog */
+dialog{border:0;border-radius:var(--radius-m);padding:0;max-width:520px;width:calc(100% - 32px);background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,20,15,.55)}
+dialog .in{padding:22px}
+dialog .paths{grid-template-columns:1fr}
+dialog .path{min-height:0;box-shadow:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px}
+.rules{display:grid;gap:12px}
+.rules .r{border-left:4px solid var(--cranberry);padding:4px 0 4px 14px}
+.rules .r:nth-child(2){border-left-color:var(--candle)}
+.rules .r:nth-child(3){border-left-color:var(--spruce)}
+.rules .r:nth-child(4){border-left-color:#3E6E8C}
+.rules h3{font-size:1.1rem}
+.rules p{margin:.1rem 0 0}
+.values{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.values li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.95rem}
+
+pre.code{background:var(--surface-2);border-radius:var(--radius-s);padding:14px;overflow:auto;font-size:.88rem;line-height:1.5;margin:8px 0 12px}
+pre.code code{background:none;padding:0}
+
+@media print{
+  .bar,footer,.jump,.earn .btn,.pager,.copy{display:none!important}
+  body{background:#fff;color:#000}
+  details{display:block}
+}
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="wordmark" href="#/">Island Maker Quest<small>Christmas Edition</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/map" data-nav="map">Quest map</a>
+      <a href="#/start" data-nav="start">Start here</a>
+      <a href="#/expo" data-nav="expo">Expo</a>
+      <button class="who" id="whoBtn" type="button" hidden></button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <div class="read" style="padding:24px 0">
+    <h1>The Great Island Maker Quest</h1>
+    <p class="lede">Christmas Edition</p>
+    <div class="callout warn">
+      <h3>This preview can't run the workbook</h3>
+      <p>You're seeing a file preview (for example, from a text message or email), which doesn't run the interactive parts. Open the workbook from its web link in Safari, Chrome, or Edge instead. If you only have the file, open it in a browser on a laptop.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span class="save" id="saveStatus"><i></i><span>Getting ready…</span></span>
+  <div class="actions">
+    <button class="btn ghost sm" type="button" id="exportBtn">Download backup</button>
+    <button class="btn ghost sm" type="button" id="importBtn">Restore backup</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</footer>
+
+<dialog id="pathDialog" aria-labelledby="pdTitle">
+  <div class="in">
+    <h2 id="pdTitle" style="margin-top:0">Who's questing now?</h2>
+    <p class="muted small">Each path keeps its own progress, so all three makers can share one device.</p>
+    <div class="paths" id="pdPaths"></div>
+    <p style="margin:16px 0 0;text-align:right"><button class="btn ghost sm" type="button" id="pdClose">Cancel</button></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONTENT
+   ========================================================= */
+const PATHS = {
+  explorer: { name:"Explorer", grade:"For middle school students", color:"#C23A4C",
+    desc:"Follow visual steps, try safe tool skills, ask great questions." },
+  builder:  { name:"Builder",  grade:"For high school students", color:"#2F7A5A",
+    desc:"Customize, troubleshoot, compare options, improve the design." },
+  engineer: { name:"Innovator", grade:"For college students", color:"#C08A1E",
+    desc:"Optimize, calculate, document decisions, use AI and code to extend." }
+};
+const PATH_ORDER = ["explorer","builder","engineer"];
+
+const VERIFY = [
+  "Does the output match my goal?",
+  "Can I explain it in my own words?",
+  "Did I test it, run it, or measure it safely?",
+  "Can I check it against a real source, label, or measurement?",
+  "What assumption could be wrong?",
+  "What would a simpler version look like?"
+];
+
+const ORN_COLORS = ["#C23A4C","#2F7A5A","#C08A1E","#3E6E8C","#B0446E","#7A5634","#5B4FA8"];
+
+const MISSIONS = [
+/* ---------------- 1 ---------------- */
+{
+  id:1, icon:"board", title:"Surfboard Ornament Lab", badge:"Ornament Designer",
+  tagline:"3D model a personalized surfboard ornament, then print it or build it from blocks.",
+  story:"Somewhere on the West Coast, the elves surf. Design a custom surfboard ornament inspired by Tofino waves and Rathtrevor beachcombing. Model it in 3D first, then make it real: print it on a 3D printer, or build it from building blocks you already have, so it can hang on the family tree or go out as a gift.",
+  why:[
+    "Turn a digital model into a real object you can hold.",
+    "Learn scale, alignment, grouping, holes, text, and designing for how something will actually be made.",
+    "Small builds take under an hour, so you can test and improve the same day."
+  ],
+  defaultMode:"print",
+  modeChoice:{
+    q:"How will you make your ornament?",
+    options:{
+      print:{label:"3D printer", note:"Model it, slice it, and print it."},
+      blocks:{label:"Building blocks", note:"No printer? Model it around the blocks you have (Lego or similar), then build it."}
+    },
+    hint:"Modelling is part of both. Your checklist and progress are kept separately for each choice."
+  },
+  modes:{
+  print:{
+  tools:["Tinkercad (free, in the browser)","A 3D printer","PLA filament (red, green, white, or silk gold)","Slicer software for your printer (such as Cura, PrusaSlicer, Bambu Studio, or Creality Print)","Calipers or ruler","Ribbon or ornament hook","Isopropyl alcohol for the bed"],
+  safety:"The nozzle runs above 200°C and the bed is hot too. Don't touch the print until the bed cools, keep the printer in a ventilated room, and don't leave a long print running with nobody home.",
+  flow:[["Sketch the ornament outline and hanging hole",10],["Build the base shape in Tinkercad",20],["Add a raised name, snowflakes, waves, or fins",30],["Export, then slice with beginner settings",20],["Print, inspect, and note one improvement",10]],
+  paths:{
+    explorer:{ goal:"Make a surfboard ornament with your name and a hanging hole.", steps:[
+      "Drag in a box or ellipse and stretch it into a surfboard about 80 mm long, 25 mm wide, and 4 mm thick.",
+      "Add a hole near the nose: a cylinder about 5 mm wide, set to Hole. Leave at least 3 mm of plastic around it so it won't snap.",
+      "Add your name or initials with the Text shape, sitting about 2 mm tall on top of the board.",
+      "Select everything, Group it, then Export as STL.",
+      "Slice with the beginner settings in the guide below and print with an adult nearby."],
+      stretch:"Add a tiny star or snowflake next to your name." },
+    builder:{ goal:"Design a festive board with proportions you choose and details that print cleanly.", steps:[
+      "Sketch two or three outline ideas on paper and pick one. Decide which details are raised and which are cut in.",
+      "Shape the nose and tail with rounded shapes and use the Align tool so the board is symmetric.",
+      "Add stripes, a wave, snowflakes, or a fin. Keep raised details at least 1 mm wide so a standard 0.4 mm nozzle can draw them.",
+      "Check every dimension in millimetres with the Ruler tool before you export.",
+      "In the slicer, try two orientations and choose the one that needs no supports. Write down why."],
+      stretch:"Make the raised text a different colour: in the slicer's layer preview, add a pause at the layer where the text starts, then swap filament." },
+    engineer:{ goal:"Treat the ornament as a small production run: optimize, predict, and measure.", steps:[
+      "Model it parametrically (Tinkercad Codeblocks, OpenSCAD, or Onshape) so length, width, hole size, and name are variables. Generate one per family member.",
+      "Slice three setups (for example 0.12 / 0.2 / 0.28 mm layers, or 10 / 20 / 40% infill) and record the predicted time and grams for each.",
+      "Predict the most likely failure (warping, a snapped hanging loop, stringing, thin text) before printing, then check your prediction.",
+      "Use the cost calculator below for one ornament and for a batch of ten gifts.",
+      "Measure the print with calipers and compare it to the model. Explain any difference (first-layer squish, elephant's foot, shrinkage)."],
+      stretch:"Ask an AI to write OpenSCAD code for your design. Read it line by line, render it, and fix what it got wrong." }
+  },
+  guide:[
+    {h:"Part 1: Ornament design basics", items:["Use a rounded rectangle, ellipse, or stretched capsule for the board.","Add a hanging hole near the nose, 4 to 6 mm wide.","Suggested size: length 80 to 100 mm, width 22 to 30 mm, thickness 3 to 5 mm.","Ornaments hang from the hole, so give it solid plastic all around."]},
+    {h:"Part 2: Personalization", items:["Raised name or initials on the deck.","Festive details: snowflakes, a tiny tree, a Santa hat on the nose, or wave stripes.","An optional fin underneath (but a flat bottom prints most reliably).","Keep it single-sided for your first print; double-sided designs need supports or two halves."]},
+    {h:"Part 3: Prepare to print", items:["Export STL, or 3MF (which keeps units and colours), and open it in your printer's slicer.","Material PLA, layer height 0.2 mm, infill 15 to 20%, supports off for a flat design.","Brim is optional if small parts lift. Clean the bed as your printer's manual recommends (isopropyl alcohol works for most) for a better first layer.","Watch the first layer. If it isn't sticking, stop and fix it rather than hoping."]}
+  ],
+  calc:"print",
+  aiNote:"AI can now write code for 3D models (OpenSCAD and similar), and some tools turn a sketch or a sentence into a rough 3D shape. The results often look right and measure wrong, so always check dimensions before you print.",
+  prompts:{
+    explorer:["I'm in middle school and new to Tinkercad. Ask me questions one at a time to help me plan a surfboard Christmas ornament with my name and a hanging hole. Don't give me all the steps at once.","What are five simple Christmas details that will print cleanly on a small 3D-printed ornament? Explain why each one works."],
+    builder:["Here is my ornament plan: [dimensions and details]. What could fail when printing this on a typical 3D printer with a 0.4 mm nozzle? Rank the risks from most to least likely.","Explain how print orientation affects strength, using the hanging hole on my ornament as the example."],
+    engineer:["Write parametric OpenSCAD code for a surfboard ornament with variables for length, width, thickness, hole diameter, and raised text. Comment each section.","I sliced three profiles: [paste times and grams]. Help me model print time against layer height, and point out where my data disagrees with the model."]
+  }
+  },
+  blocks:{
+  tools:["Tinkercad (free, in the browser)","Building blocks you already have (Lego, Duplo, or a compatible brand)","Flat plates and 1x1 pieces in festive colours, if you have them","Ruler or calipers","Graph paper (one square = one stud)","Ribbon or string","Phone camera to record build steps"],
+  safety:"Small pieces are a choking hazard. Build away from younger siblings and pets, and do a floor sweep when you're done.",
+  flow:[["Sort and measure your blocks",10],["Model the board on a block-sized grid in Tinkercad",20],["Add your initial, stripes, or festive details in blocks",30],["Plan the build layer by layer",20],["Build it, compare it to the model, and note one improvement",10]],
+  paths:{
+    explorer:{ goal:"Model a surfboard ornament in Tinkercad, then build it from blocks.", steps:[
+      "Sort your blocks by type and colour. Measure one: on Lego, studs are 8 mm apart, a brick is 9.6 mm tall, and a flat plate is 3.2 mm tall.",
+      "In Tinkercad, make one 8 x 8 mm square box (one stud). Use Duplicate, move it 8 mm, then keep pressing Duplicate to repeat the move. Build a board about 12 studs long and 5 studs wide.",
+      "Round the nose and tail by removing squares at the corners, like a staircase.",
+      "Add your initial on top in a different colour, as a blocky letter 3 squares wide and 5 tall.",
+      "Build it from your blocks following the model, then compare it to the screen. What did you have to change?"],
+      stretch:"Make the hanging point: leave a gap at the nose to tie a ribbon through, or use a brick with a hole in it." },
+    builder:{ goal:"Design within a parts budget: model only with blocks you actually own.", steps:[
+      "Make a parts inventory: list each block type you have (for example 2x4 brick, 1x2 plate, 1x1 tile), with colour and count.",
+      "In Tinkercad, make true-size versions of your three most common pieces (a Lego 2x4 brick is about 32 x 16 x 9.6 mm) and build your design by copying them.",
+      "Add festive details (stripes, a snowflake, a fin) using only pieces from your inventory. Use stepped layers to shape the nose and tail.",
+      "Stagger the joints between layers, like a brick wall, so the board doesn't snap along a seam.",
+      "Build it, list every place where the build and the model differ, then update the model to match."],
+      stretch:"Design a small stand so the ornament can also sit on a shelf." },
+    engineer:{ goal:"Treat the blocks as a constrained manufacturing process: plan, optimize, and verify.", steps:[
+      "Measure your blocks with calipers (stud spacing, layer height, clearance between pieces) and set up the model on that grid. Make it parametric with Tinkercad Codeblocks or OpenSCAD, using stud counts as variables.",
+      "Produce a bill of materials from the model and compare it to your inventory. Flag shortages before you build.",
+      "Optimize: compare two layouts that keep the outline within one stud of the design, and choose the one with fewer parts or better colour use.",
+      "Predict the weakest seam, then test it: hang the ornament and add a small extra load. Does it hold?",
+      "Make layer-by-layer build instructions (one screenshot per layer) and test them on a sibling. Fix any step they got stuck on."],
+      stretch:"Write a short script that turns a pixel map (rows of # and .) into a block layout and parts count. Ask AI to draft it, then check its counts by hand." }
+  },
+  guide:[
+    {h:"Part 1: Know your blocks", items:["Lego: studs are 8 mm apart, a brick is 9.6 mm tall, and a plate is 3.2 mm (three plates stack to one brick).","Duplo: double the stud spacing (16 mm) and brick height (19.2 mm), so the ornament gets twice as big.","Other brands: measure your own. The whole design depends on these two numbers: stud spacing and layer height.","Real pieces are slightly smaller than the grid (about 0.1 mm each side) so they fit together. That gap is called clearance."]},
+    {h:"Part 2: Model on a block grid", items:["Plan in studs, not millimetres: the suggested 80 to 100 mm ornament is 10 to 12 Lego studs long.","Build from 8 x 8 mm squares using Duplicate and repeat, or draw it on graph paper first.","Curves become staircases. Smaller pieces give smoother curves but need more parts, just like thinner layers on a 3D printer.","Use the block converter below to turn the suggested sizes into studs and layers."]},
+    {h:"Part 3: Build it strong", items:["Start with a flat base layer of plates, then build up.","Stagger joints: every seam in one layer should be covered by a solid piece in the next.","Use 1x1 plates or tiles for pixel letters and snowflakes.","Hanging options: a brick with a hole, a gap at the nose for ribbon, or ribbon tied around a narrow neck."]}
+  ],
+  calc:"blocks",
+  aiNote:"AI can turn a picture or a description into a pixel map or block layout, but it often miscounts pieces and suggests parts you don't own. Check its bill of materials against your actual blocks.",
+  prompts:{
+    explorer:["I'm in middle school. I want to build a surfboard Christmas ornament from Lego, about 12 studs long. Ask me which blocks I have, then help me plan it one step at a time.","Show my initial as a 3 by 5 grid using # for a block and . for empty, so I can build it from 1x1 pieces."],
+    builder:["Here is my parts inventory: [paste]. Suggest a surfboard ornament design about 12 studs long that uses only these parts, and explain how to stagger the joints so it doesn't break.","Explain why staggering joints makes a block build stronger, using a brick wall as the example."],
+    engineer:["Write OpenSCAD code that builds a surfboard outline from 8 x 8 mm stud cells, with length and width in studs as variables, and reports how many cells it uses.","Here are my bill of materials and my inventory: [paste]. Find the shortages and suggest substitutions that keep the outline within one stud of the design."]
+  }
+  }
+  }
+},
+/* ---------------- 2 ---------------- */
+{
+  id:2, icon:"game", title:"Santa's Island Dash", badge:"Island Game Coder",
+  tagline:"Code a holiday mini-game in Scratch, or in Python on the Innovator path.",
+  story:"Santa's sleigh is in the shop, so this year he's delivering presents across Vancouver Island by bike, kayak, and ferry. Build a game where he collects gifts and dodges puddles, logs, and the occasional goat before the last ferry leaves.",
+  why:[
+    "Code is structured problem solving: sequence, loops, conditionals, variables, events, and debugging.",
+    "Scratch makes logic visible, and Osmo is a quick warm-up for sequencing.",
+    "Games give instant feedback: if something is broken, you see it right away."
+  ],
+  tools:["Scratch (online or the offline app)","Osmo Coding (optional warm-up)","Laptop or tablet","Paper storyboard","Timer",{t:"Python with Pygame Zero, or p5.js", for:["engineer"]}],
+  flow:[["Pick the delivery goal and draw a storyboard",10],["Choose sprites and a winter backdrop",20],["Make Santa move with the arrow keys",30],["Add gifts, obstacles, a score, and a win condition",20],["Debug one broken behaviour",10]],
+  paths:{
+    explorer:{ goal:"Make Santa move around the island and collect gifts.", steps:[
+      "Pick a backdrop (snowy forest, beach, or ferry dock) and a sprite for Santa.",
+      "Use 'when green flag clicked' and 'when key pressed' blocks to move Santa with the arrow keys.",
+      "Add a present sprite. Use 'if touching Santa then' to hide it and play a sound.",
+      "Make a variable called gifts and change it by 1 each time Santa collects one.",
+      "When gifts reaches 5, show a 'Merry Christmas!' message."],
+      stretch:"Make falling snow using clones of a small white dot sprite." },
+    builder:{ goal:"Turn it into a real game with rules, risk, and a start screen.", steps:[
+      "Add a start screen and a game-over screen using broadcast messages.",
+      "Add obstacles (puddles, logs, waves) that reset to a random position.",
+      "Add a countdown timer: deliver every gift before the ferry leaves.",
+      "Add sound effects and a score that rewards speed.",
+      "Have someone else play it. Write down one thing that confused them, then fix it."],
+      stretch:"Add a second level with faster obstacles and more gifts." },
+    engineer:{ goal:"Design the game as a system, then port its core logic to Python.", steps:[
+      "Write the rules as a short design doc: states (start, play, win, lose), variables, and events.",
+      "Draw a state diagram before writing any code.",
+      "Build it in Scratch first, or go straight to Python with Pygame Zero.",
+      "Add an energy system, random events (ferry delay, snowstorm), and difficulty that scales over time.",
+      "Move the pure logic (scoring, collisions, timers) into functions and write at least three unit tests for them."],
+      stretch:"Ask your siblings to playtest, and log their bugs as GitHub issues you fix one by one." }
+  },
+  guide:[
+    {h:"Part 1: Coding concepts", items:["Warm up with a few rounds of Osmo Coding, then move to Scratch.","Sequence: recipe steps, in order.","Loop: repeat an action (forever, or repeat 10).","Conditional: if this happens, do that.","Variable: gifts, score, energy, or time left.","Event: something that starts code, like the green flag, a key press, or a broadcast."]},
+    {h:"Part 2: Build the game", items:["Example: Santa's Island Dash.","Move Santa with the arrow keys.","Collect presents, hot chocolate, or bike tools.","Avoid puddles, logs, waves, and potholes.","Track gifts delivered and time before the ferry leaves."]},
+    {h:"Part 3: Debugging challenge", items:["Break one thing on purpose, then swap with a sibling to find and fix it.","Santa moves too fast.","The score doesn't go up.","An obstacle doesn't reset.","The game never ends."]}
+  ],
+  aiNote:"AI assistants can generate a whole simple game from one sentence now. That's exactly why this mission asks you to build it yourself first: you can only judge AI-written code if you understand how the pieces fit together.",
+  prompts:{
+    explorer:["I'm making a Scratch game where Santa collects presents. Explain what a variable is using my game, then quiz me with one question.","My present doesn't disappear when Santa touches it. Here is what my blocks do: [describe]. Give me a hint, not the answer."],
+    builder:["Suggest three ways to make my Scratch game harder over time without making it feel unfair.","Explain broadcast messages in Scratch and when to use them instead of forever loops."],
+    engineer:["Here is my game design doc: [paste]. Point out missing states or edge cases before I write any code.","Convert this Scratch logic to Pygame Zero. Keep scoring and collision in separate pure functions I can unit test: [describe]."]
+  }
+},
+/* ---------------- 3 ---------------- */
+{
+  id:3, icon:"sheet", title:"Christmas Budget Planner", badge:"Holiday Budget Planner",
+  tagline:"Plan gifts, a ferry trip, and holiday fun in Google Sheets.",
+  story:"You have a fixed amount for Christmas: gifts for family, a ferry trip to the Island, treats, and one winter activity. Build a sheet that shows where every dollar goes before the Boxing Day sales tempt you.",
+  why:[
+    "Spreadsheets are practical engineering and life tools for tracking, comparing, and forecasting.",
+    "Budgeting creates real trade-offs: one big gift or several small ones? Ferry trip or stay home?",
+    "A good sheet turns choices into visible data."
+  ],
+  tools:["Google Sheets","Gift list (initials are enough)","Real prices you've looked up","Calculator (optional)"],
+  flow:[["Create Category, Planned, Actual, Difference, and Notes columns",10],["Use SUM and subtraction formulas",20],["Add an over-budget status with IF",30],["Add a chart and conditional formatting",20],["Try the $300 holiday weekend scenario",10]],
+  paths:{
+    explorer:{ goal:"Build a holiday budget that adds itself up.", steps:[
+      "Make columns for Category, Planned, and Notes.",
+      "List categories: gifts, food and treats, ferry and transport, activities, wrapping and cards, savings.",
+      "Type in your planned amounts.",
+      "Put {{=SUM(B2:B7)}} under the last amount for the total.",
+      "Change one number and watch the total update. That's why spreadsheets beat paper."],
+      stretch:"Add an Actual column and see which category surprised you." },
+    builder:{ goal:"Track planned against actual and make problems jump out.", steps:[
+      "Add Actual and Difference columns. Difference: {{=C2-B2}}.",
+      "Add a Status column: {{=IF(C2>B2,\"Over budget\",\"OK\")}}.",
+      "Use conditional formatting to turn over-budget rows red (very festive).",
+      "Make a pie chart of planned spending and a bar chart of planned against actual.",
+      "Build a gift sub-table with a per-person limit and flag anything over it."],
+      stretch:"Use {{=COUNTIF(D2:D12,\"Not bought\")}} to count gifts still to buy." },
+    engineer:{ goal:"Build a decision model, not just a list.", steps:[
+      "Use data validation dropdowns for categories and {{SUMIF}} to total each one.",
+      "Add percentage of total with an absolute reference: {{=B2/$B$9}}.",
+      "Keep every assumption (fares, prices, weekly savings) in one input table, then build two scenarios side by side: stay home versus ferry trip.",
+      "Forecast savings: if you save a fixed amount each week from January, which week can you afford next year's plan?",
+      "Add a check cell that flags when two ways of computing the total disagree. Good models check themselves."],
+      stretch:"Look up a real ferry fare, note the date you checked it, and add a 'last verified' column for every price." }
+  },
+  guide:[
+    {h:"Practical example: categories", items:["Gifts","Food and treats","Ferry and transportation","Activities","Phone and subscriptions","Savings","Emergency fund"]},
+    {h:"Part 1: Build the budget table", items:["Columns: Category, Planned, Actual, Difference, Notes.","Total: {{=SUM(B2:B8)}}","Difference: {{=C2-B2}}","Status: {{=IF(C2>B2,\"Over budget\",\"OK\")}}"]},
+    {h:"Part 2: Add visuals", items:["Pie chart for planned spending.","Bar chart comparing planned and actual.","Conditional formatting for over-budget items."]},
+    {h:"Part 3: Scenario challenge", items:["You have $300 for a holiday weekend on the Island.","Can you fit the ferry, food, small gifts for two cousins, and one activity such as a Christmas lights walk?","What do you cut first, and why?"]}
+  ],
+  aiNote:"Gemini in Google Sheets can now build a whole spreadsheet from a request, and the =AI() function can categorize or summarize text right in a cell, on eligible Google plans. Use it to check your work, not do it: rebuild one AI-made formula yourself and confirm it gives the same answer.",
+  prompts:{
+    explorer:["Explain what =SUM(B2:B7) does like I'm learning spreadsheets for the first time, then give me a tiny practice problem.","I have $150 for Christmas gifts for 5 people. Help me think through ways to split it, but let me make the choices."],
+    builder:["Explain the difference between relative and absolute cell references using a Christmas budget example.","My IF formula shows OK even when I'm over budget: [paste formula]. What's wrong?"],
+    engineer:["Design a Google Sheets model comparing two holiday plans with shared assumptions in one input table. Which cells are inputs, which are formulas, and how do I sanity-check it?","Here is my savings forecast formula: [paste]. Work out by hand what it should give for week 10, then tell me whether my formula matches."]
+  }
+},
+/* ---------------- 4 ---------------- */
+{
+  id:4, icon:"bike", title:"Winter Bike Mechanic", badge:"Winter Bike Mechanic",
+  tagline:"Get the bike ready for wet, dark West Coast winter riding.",
+  story:"Winter on the Island means rain, early sunsets, and slick leaves. Before the Boxing Day ride, inspect and tune the bike so it stops in the wet, shines in the dark, and shifts without complaining.",
+  why:[
+    "A bicycle is a compact engineering system: frame, drivetrain, brakes, bearings, tires, and controls.",
+    "Maintenance teaches force, friction, torque, leverage, alignment, and wear.",
+    "Winter adds real design problems: water, grit, visibility, and grip."
+  ],
+  tools:["Pump with a pressure gauge","Wet chain lube and a rag","Degreaser or soapy water","Allen keys","Tire levers","Patch kit or spare tube","Front white and rear red lights","Chain checker (optional)",{t:"Torque wrench (optional)", for:["engineer"]}],
+  flow:[["Run the ABC Quick Check: Air, Brakes, Chain",10],["Inspect tires and set pressure for wet roads",20],["Clean and lube the chain",30],["Check brake pads and lights",20],["Diagnose one noise, shifting issue, or rubbing brake",10]],
+  paths:{
+    explorer:{ goal:"Make sure the bike is safe to ride today.", steps:[
+      "Air: find the pressure range printed on the tire sidewall and pump the tire into that range.",
+      "Brakes: squeeze each lever. The bike should stop before the lever touches the handlebar.",
+      "Chain: spin the pedals backwards. Listen for squeaks and look for rust.",
+      "Lights: test the front white and rear red lights, and charge them.",
+      "Do a slow test ride in a safe spot with an adult watching."],
+      stretch:"Fix a squeaky chain: one drop of lube on each roller, spin, then wipe off the extra." },
+    builder:{ goal:"Do the maintenance that keeps a winter bike running.", steps:[
+      "Clean the chain with a rag and degreaser, dry it, then apply wet lube.",
+      "Check the brake pads for wear lines. Wet grit wears pads fast in winter.",
+      "Set seat height: your leg should be almost straight at the bottom of the pedal stroke.",
+      "Remove and reinstall a wheel, then check the brake isn't rubbing.",
+      "Lower the tire pressure slightly (still within the sidewall range) for more grip on wet roads, and explain why it works."],
+      stretch:"Patch or replace an inner tube." },
+    engineer:{ goal:"Diagnose, calculate, and explain the bike as a system.", steps:[
+      "Use the gear calculator below to find the ratio, gear inches, and speed for your easiest and hardest gears.",
+      "Measure chain wear: from one pin, measure 12 inches (304.8 mm). On a new chain another pin lines up exactly; about 1/16 inch (0.5%) past means replace soon.",
+      "Measure the brake lever's pivot distances and calculate its mechanical advantage.",
+      "Tighten stem or seatpost bolts to the torque printed on the part, and explain why over-tightening is a failure mode for carbon and aluminium.",
+      "Diagnose one shifting or braking issue and write down the root cause, not just the fix."],
+      stretch:"Estimate stopping distance on dry and wet pavement using friction coefficients, then test it safely at low speed." }
+  },
+  guide:[
+    {h:"Part 1: ABC Quick Check (plus lights)", items:["A for Air: tire pressure and tire condition.","B for Brakes: pads, levers, stopping power.","C for Chain and cranks: lubrication, shifting, drivetrain wear.","Winter extra: front and rear lights, reflectors, and fenders."]},
+    {h:"Part 2: Hands-on maintenance", items:["Pick 2 or 3 tasks.","Inflate tires to the right pressure.","Clean and lubricate the chain.","Adjust seat height.","Check brake pad alignment.","Remove and reinstall a wheel.","Patch or replace an inner tube."]},
+    {h:"Part 3: Mechanical concepts", items:["Friction: chain, brake pads, tires. Water lowers it, which is why wet brakes take longer to bite.","Torque: tightening bolts to a specification.","Leverage: brake levers multiply your hand force.","Gear ratios: easy climbing versus fast riding.","Preventive maintenance: fixing small issues before they become failures."]}
+  ],
+  calc:"gear",
+  aiNote:"Most AI assistants can now look at a photo. Snap your drivetrain and ask it to label the parts or guess the problem. It's often right and sometimes confidently wrong, so confirm with a measurement, the part's label, or a bike shop.",
+  prompts:{
+    explorer:["Here's a photo of my bike [attach photo]. Can you label the main parts and ask me which one I want to learn about first?","What does the ABC Quick Check mean for bikes? Turn it into a checklist I can tick off."],
+    builder:["Why do bikes need wet lube in winter instead of dry lube? Give me the trade-offs.","My rear brake rubs after I reinstalled the wheel. List possible causes from most to least likely."],
+    engineer:["Derive gear inches and speed at 90 rpm for a 34-tooth chainring and a 28-tooth cog on a 700x35c wheel. Show the formula and units.","My bike skips under load in the three smallest cogs only. Walk me through a root-cause diagnosis the way an engineer would."]
+  }
+},
+/* ---------------- 5 ---------------- */
+{
+  id:5, icon:"bulb", title:"Christmas Lights Troubleshooter", badge:"Lights Troubleshooter",
+  tagline:"Use a multimeter to fix batteries, cables, and battery-powered Christmas lights.",
+  story:"The battery-powered lights for the window wreath won't turn on, the flashlight for the night walk is dead, and a USB cable only charges sometimes. Grab the multimeter and turn invisible electricity into evidence.",
+  why:[
+    "A multimeter turns invisible electrical behaviour into measurable numbers.",
+    "Batteries, flashlights, USB cables, switches, and LEDs are safe low-voltage practice items.",
+    "Troubleshooting is a repeatable engineering habit: observe, measure, isolate, fix, test."
+  ],
+  tools:["Digital multimeter","AA, AAA, and 9V batteries","Battery-powered LED string lights","Flashlight","USB cable","LED and resistor kit (optional)","Unplugged extension cord, continuity checks only"],
+  safety:"Low-voltage DC only: batteries and USB. Plug-in Christmas lights and wall outlets are adult-only, and only unplugged for continuity checks. Never test a lithium battery that is swollen, hot, or damaged.",
+  flow:[["Learn voltage, resistance, continuity, and polarity",10],["Set the multimeter before the probes touch anything",20],["Test battery voltage",30],["Use continuity mode on a wire or switch",20],["Solve the mystery lights failure",10]],
+  paths:{
+    explorer:{ goal:"Find out which batteries are good and hear the continuity beep.", steps:[
+      "Set the dial to DC volts (a V with a straight line). If it asks for a range, pick 20 V.",
+      "Red probe on +, black probe on –. A fresh AA reads about 1.5 to 1.6 V.",
+      "Test a pile of old batteries and sort them: good (above 1.4 V), weak, and dead (below about 1.2 V).",
+      "Switch to continuity mode (the sound-wave symbol). Touch the probes together and listen for the beep.",
+      "Test a wire, a paperclip, and a plastic spoon. Which ones beep, and why?"],
+      stretch:"Swap the probes on a battery. What does the minus sign on the screen tell you?" },
+    builder:{ goal:"Troubleshoot a broken device using a measurement log.", steps:[
+      "Pick a mystery: lights that won't turn on, a dead flashlight, or a flaky USB cable.",
+      "Before measuring, list your suspects: batteries, contacts, switch, wire, LED.",
+      "Measure each suspect and record the result in a table.",
+      "Check battery-box springs and contacts for corrosion, and clean them with a pencil eraser.",
+      "Fix it, re-test it, and write down which measurement found the problem."],
+      stretch:"Test a USB cable's continuity wire by wire (ask an adult to help find the pinout)." },
+    engineer:{ goal:"Design, calculate, and verify a small LED circuit.", steps:[
+      "Simulate an LED circuit first in Tinkercad Circuits or Wokwi.",
+      "Use the resistor calculator below to choose a resistor for a 5 V USB supply and a red LED.",
+      "Build it on a breadboard and measure the voltage across the LED and across the resistor.",
+      "Explain why measured values differ from expected ones (resistor tolerance, supply sag, LED variation).",
+      "Explain series and parallel LED strings, and why one failed bulb used to darken an entire old-style string."],
+      stretch:"Measure current by putting the meter in series. Move the red lead to the mA jack, then move it back when you're done." }
+  },
+  guide:[
+    {h:"Part 1: Electronics basics", items:["Voltage: electrical pressure.","Current: the flow.","Resistance: restriction to flow.","Circuit: a complete path.","Open circuit: a broken path.","Short circuit: an unintended low-resistance path."]},
+    {h:"Part 2: Multimeter practice", items:["AA battery voltage.","9V battery voltage.","Continuity through a wire.","Continuity through a switch, on and off.","Resistance of a resistor (check it against its colour bands).","Polarity of battery terminals."]},
+    {h:"Part 3: Troubleshooting challenge", items:["Dead battery lights: batteries, battery-box contacts, switch, broken wire near the box.","Dead flashlight: battery, LED, spring contact, switch.","USB cable: continuity problem inside the cable.","LED circuit: wrong polarity or missing resistor."]}
+  ],
+  calc:"led",
+  aiNote:"AI can read a photo of a circuit or a multimeter screen and explain what it sees. When the AI and your meter disagree, the measurement wins. Then work out why they disagreed.",
+  prompts:{
+    explorer:["Explain voltage, current, and resistance using a water-flow analogy, then ask me one question to check I understand.","Walk me through testing a AA battery with a multimeter one step at a time. Wait for me to say done before the next step."],
+    builder:["My battery-powered Christmas lights don't work, but each battery reads 1.5 V. What should I measure next, and why?","Help me make a troubleshooting log table for a flashlight that won't turn on."],
+    engineer:["Calculate the resistor for three red LEDs in series on a 9 V battery at 15 mA. Show the formula, choose a standard E12 value, and compute the power dissipated.","My LED measures 1.85 V, but the datasheet says 2.0 V typical. List possible reasons and how I would test each one."]
+  }
+},
+/* ---------------- 6 ---------------- */
+{
+  id:6, icon:"sign", title:"North Pole Surf Shack Sign", badge:"Surf Shack Builder",
+  tagline:"Wood-burn and decorate a surfboard sign as a handmade Christmas gift.",
+  story:"Make a surfboard-shaped sign for someone's room, door, or entryway: a West Coast Christmas gift, with optional hooks for keys, bike locks, or a light ornament.",
+  why:[
+    "The sign blends design, hand skills, heat-tool safety, layout, fastening, decoration, and function.",
+    "Optional hooks turn it into useful storage for keys, lanyards, or a lightweight stocking.",
+    "A handmade gift is good engineering practice: a real user, a deadline, and quality that matters."
+  ],
+  tools:["Safety glasses","Pre-cut or traced wood blank","Sandpaper: 80, 120, and 220 grit","Pencil, ruler, square","Clamp","Wood-burning tool","Wood glue","Shells, driftwood, mini pinecones, beads, paint","Optional hooks and a drill for pilot holes"],
+  safety:"Safety glasses on before sanding, drilling, cutting, or burning. Clamp the work. The wood burner lives in its stand when not in use, and burning happens in a well-ventilated space. An adult checks before any drilling.",
+  flow:[["Sketch the words and decoration plan",10],["Sand the blank and round sharp edges",20],["Practise wood burning on scrap",30],["Burn the final lettering and symbols slowly",20],["Glue decorations, drill pilot holes, add optional hooks",10]],
+  paths:{
+    explorer:{ goal:"Make a sign with big, clear letters and festive decorations.", steps:[
+      "Sand a pre-cut surfboard blank, starting with 120 grit and finishing with 220.",
+      "Pencil a name or short message in big letters, at least 3 cm tall.",
+      "Practise on scrap first, then burn the letters slowly with an adult right beside you.",
+      "Once all burning is done, glue on shells, mini pinecones, or a driftwood fin.",
+      "Add a twine loop or hanger on the back."],
+      stretch:"Paint a candy-cane stripe across the nose." },
+    builder:{ goal:"Balance words and graphics, and add working hooks.", steps:[
+      "Sketch three small layouts and choose the one where the most important words are easiest to read.",
+      "Add waves, a tree line, a snowflake, or a trail symbol that fits the message.",
+      "Use a ruler to centre the text on the board's centreline.",
+      "Mark and drill pilot holes, then install one or two hooks by hand.",
+      "Test with keys and adjust anything that wobbles."],
+      stretch:"Add a rope border with glue or small staples." },
+    engineer:{ goal:"Plan the sign's dimensions, loads, and failure modes.", steps:[
+      "Choose dimensions and thickness based on use: a wall sign is 30 to 45 cm long, 9 to 14 cm wide, 6 to 10 mm thick, and thicker if it carries hooks.",
+      "Plan hook spacing and height so hanging items don't bump each other or the wall.",
+      "Choose the pilot-hole size from the hook's screw (about the core diameter of the thread) and explain why it prevents splitting.",
+      "Find where the hanger must go so the sign hangs level with keys on it.",
+      "Load-test with a known weight, such as a filled water bottle, and decide on a safe limit you would label it with."],
+      stretch:"Explain how grain direction affects where the board could crack, and orient your design to avoid it." }
+  },
+  guide:[
+    {h:"Tools and materials", items:["Tools: safety glasses, pencil, ruler or tape, sandpaper (80, 120, 220), clamp, hand saw or coping saw or jigsaw (or pre-cut blanks), screwdriver, small drill (adult-supervised), wood-burning tool (adult-supervised), small brushes.","Materials: thin board or plywood 6 to 10 mm thick, small cup hooks or key hooks, wood glue, shells, driftwood, beads, rope, paint or stain, optional clear finish, a picture hanger or twine for hanging."]},
+    {h:"Suggested dimensions", items:["Wall sign: length 30 to 45 cm, width 9 to 14 cm, thickness 6 to 10 mm.","Desk or door sign: length 20 to 30 cm, width 7 to 10 cm.","For key hooks, use a slightly thicker or stronger board so the hooks hold."]},
+    {h:"Shop safety rules", items:["Eyes on, tools out: safety glasses before sanding, drilling, cutting, or burning.","Clamp the work: never hold a small board loose while drilling, sanding hard, carving, or burning.","Hot tool awareness: treat the wood burner like a soldering iron. It stays in its stand when not in use.","Burn slowly: no rushing, no deep gouging, and never touch the metal tip.","Ventilation matters: burn in a well-ventilated area.","Decorate after heat work: finish burning before gluing, painting, or adding string near the burned area.","Adult check before hooks: drill pilot holes first to reduce splitting."]},
+    {h:"Part 1: Mission brief and design sketch (10 min)", items:["What will your sign say, and who is it for?","Will it be a beach sign, bike sign, room sign, or gear sign? Will it have hooks? Where will it hang?","Christmas themes: snowflakes over waves, a West Coast tree line, a 'Base Camp' sign, mountains and ocean under stars, driftwood and shells, a compass or trail marker."]},
+    {h:"Part 2: Shape, sand, and prepare (15 to 25 min)", items:["From a rectangular board: draw the outline, clamp it, cut with adult supervision, sand the edges, round the nose and tail, lightly sand the face.","From a pre-cut blank: sand edges and surface, mark the centreline, decide where text, decoration, and hooks go.","Why: sanding removes splinters, a smooth surface burns cleaner, layout first prevents crowding, and pilot holes prevent splitting."]},
+    {h:"Part 3: Layout and wood burning (20 to 35 min)", items:["Pencil the design lightly before burning.","Good first burns: name or initials, one short phrase, a wave line, a star, a mountain outline, a compass arrow, a surfboard centreline.","Tips: start with simple lines, let the tool do the work, move slowly and evenly, practise on scrap, and burn text larger than you think you need."]},
+    {h:"Part 4: Decorations and optional hooks (20 to 30 min)", items:["Decorations: glue on shells or pebbles, paint stripes, add a driftwood fin or a rope border, paint the nose and tail in forest or ocean colours.","Hooks: mark them evenly, keep them low enough for keys, drill small pilot holes, screw hooks in by hand, test with keys or a light object.","Layouts: 1 hook for a bike key, 2 hooks for a shared key holder, 3 hooks for a family mini command board."]}
+  ],
+  aiNote:"Image-generation tools can mock up what your finished sign might look like in seconds. Use one for ideas, but design the lettering yourself: AI images often misspell words and show shapes a wood burner can't make.",
+  prompts:{
+    explorer:["Suggest five simple wood-burning designs for a Christmas surfboard sign that a beginner can do with big lines.","Why should I practise wood burning on scrap wood first?"],
+    builder:["Help me plan a layout for a 35 cm surfboard sign with a name, one graphic, and two hooks. Ask me what the sign is for before you suggest anything.","Explain why pilot holes help prevent splitting when installing small hooks."],
+    engineer:["How do I choose a pilot hole size for a small screw hook in pine compared to plywood? Explain the mechanics.","Estimate the pull-out strength of a small screw hook in 9 mm plywood. List your assumptions and tell me how to test it safely."]
+  }
+},
+/* ---------------- 7 ---------------- */
+{
+  id:7, icon:"spark", title:"Santa's AI Workshop", badge:"AI Workshop Lead",
+  tagline:"Learn how today's AI works, then use it as a teammate to build a real app.",
+  story:"Every workshop needs good helpers. In this mission AI is your teammate: it can explain, plan, write code, and even work through tasks on its own. Your job is to steer it, check it, and own the result.",
+  why:[
+    "Modern AI can explain, plan, write and run code, read images, and search the web.",
+    "AI is a strong teammate and a weak boss. The skill is asking well, testing everything, and deciding for yourself.",
+    "A small app can pull your budget, bike checklist, and gift plans into one useful tool."
+  ],
+  tools:[
+    {t:"An AI assistant on an age-appropriate account (with Study or tutor mode for learning)", for:["explorer","builder","engineer"]},
+    {t:"Laptop or tablet with a web browser to open and test pages", for:["explorer","builder","engineer"]},
+    {t:"Paper and pencil for requirements and sketches", for:["explorer","builder","engineer"]},
+    {t:"VS Code (free code editor)", for:["builder","engineer"]},
+    {t:"HTML, CSS, and JavaScript", for:["builder","engineer"]},
+    {t:"GitHub account (13 and up), for GitHub Pages publishing", for:["builder","engineer"]},
+    {t:"GitHub Copilot (the Free plan includes agent mode)", for:["engineer"]},
+    {t:"Git for version control and small commits", for:["engineer"]},
+    {t:"Python with pytest, or JavaScript with Jest", for:["engineer"]}
+  ],
+  flow:[["Pick an app idea: gift budget, bike reminder, or holiday planner",10],["Describe the requirements in plain English",20],["Use AI to plan, then draft code",30],["Run, test, and fix errors",20],["Add one improvement and explain how the app works",10]],
+  paths:{
+    explorer:{ goal:"Become a sharp AI user: ask well, learn with it, and catch its mistakes.", steps:[
+      "Turn on Study mode, or tell the AI to act as a tutor, and learn one idea from another mission, like gear ratios or voltage.",
+      "Ask the same question in two new chats. Compare the answers: what changed and what stayed the same?",
+      "Hallucination hunt: ask about something you can check yourself, like a local beach or a fact from class. Find one thing it got wrong or couldn't know.",
+      "Ask AI to build a tiny web page (a Christmas countdown or a gift checklist). Open it and change one colour or word yourself.",
+      "Make a family 'AI rules' poster from what you learned."],
+      stretch:"Ask it to explain the same idea three ways: for a 7-year-old, as a story, and as a diagram description. Which helped you most?" },
+    builder:{ goal:"Use AI to improve your projects and build a small web app you actually understand.", steps:[
+      "Pick an earlier project (budget, game, or bike checklist) and ask AI for three improvements. Choose one and make it yourself.",
+      "Write requirements in plain English: who uses it, what goes in, and what comes out.",
+      "Build a small web app with AI help: a gift budget tracker or a winter bike checklist in HTML, CSS, and JavaScript.",
+      "Read every line. Ask the AI to explain anything unclear, then add comments in your own words.",
+      "Break it on purpose (empty input, a negative number, a huge number) and fix whatever fails."],
+      stretch:"Publish it with GitHub Pages so the family can use it on their phones." },
+    engineer:{ goal:"Ship a tested app by directing an AI coding agent like a lead engineer.", steps:[
+      "Write a one-page spec: users, inputs, outputs, edge cases, and acceptance tests.",
+      "Set up a repo in VS Code with Git. Ask Copilot's agent (or another coding agent) for a plan first, review it, then let it implement.",
+      "Have the agent write tests first (pytest or Jest), and run them yourself.",
+      "Review every diff before accepting it. Commit in small steps with clear messages.",
+      "Write a README covering how it works, what AI did, what you did, and what you verified."],
+      stretch:"Open a GitHub issue for a new feature, assign it to Copilot's cloud agent, and review its pull request like a senior engineer." }
+  },
+  guide:[
+    {h:"Part 1: Prompting practice", items:["Reuse prompts from earlier missions:","'Help me plan a surfboard ornament in Tinkercad.'","'Explain gear ratios for a bike in simple terms.'","'Create a Google Sheets budget formula.'","'Help me debug my Scratch game.'","'Explain how to test a battery with a multimeter.'"]},
+    {h:"Part 2: What makes a good prompt now", items:["Context: who you are and what you're working on.","Goal: what 'done' looks like.","Constraints: tools, age level, length, what not to do.","Examples: show one good answer if you have it.","Ask it to ask you questions first, and to plan before it writes code.","Tell it how you will test the result."]},
+    {h:"Part 3: Final app challenge", items:["Option A, Gift Budget Calculator (Python or web). Inputs: gift costs, food, transport, activities, budget limit. Output: total, money left, over/under message.","Option B, Winter Bike Maintenance Reminder. Inputs: last chain clean, tire check, brake check, light charge. Output: a due/not-due checklist.","Option C, Holiday Planner (web). Inputs: trip name, budget, gear checklist, activities. Output: readiness score and packing list."]}
+  ],
+  aiNote:null,
+  prompts:{
+    explorer:["I'm in middle school. Be my tutor: teach me how gear ratios work using questions, one at a time, and don't give me the answer until I've tried.","Build a simple Christmas countdown web page in a single HTML file. Then explain the three most important lines."],
+    builder:["Here are my requirements for a gift budget tracker: [paste]. Before writing any code, list the questions you have and the edge cases I missed.","Explain this JavaScript function line by line, then suggest one input that might break it: [paste]."],
+    engineer:["Here is my spec: [paste]. Propose a file structure and a test plan. Don't write code yet.","Review this diff as a strict senior engineer. Point out bugs, security issues, and anything untested: [paste]."]
+  }
+}
+];
+
+const AI_NOW = [
+  ["From chatbots to agents","Assistants now carry out multi-step tasks. Coding agents in your editor, terminal, or the cloud (such as GitHub Copilot's agent mode, Copilot CLI, and cloud agent) can read a project, edit files, run tests, and fix their own errors. You review and approve."],
+  ["Thinking modes","Many models can reason longer before answering hard maths or code questions. Slower and usually more accurate, but still not guaranteed."],
+  ["Multimodal by default","Talk to it, show it photos, share your screen. Great for 'what's wrong with this bike part?', but anything in the photo is shared too."],
+  ["Connected to tools","Standards like MCP (Model Context Protocol) let AI plug into apps, files, and data. Powerful, so be deliberate about what you give it access to."],
+  ["Learning modes","Study mode in ChatGPT and similar tutor modes ask you questions instead of handing over answers. Use them on purpose when the goal is to learn."],
+  ["Teen protections","Since August 2026, ChatGPT places 13 to 17 year olds in ChatGPT for Teens, with stronger default safeguards and optional parental controls. Many other AI tools are 18+ only, so check each tool's age rules."],
+  ["Still true","AI makes confident mistakes (hallucinations), can be out of date, and reflects its training data. You verify, every time."]
+];
+
+const HOW_AI_WORKS = {
+  explorer:"A large language model learned patterns from a huge amount of text. When you ask something, it predicts a good next word, then the next, over and over. Unless it's using a search tool, it isn't looking anything up, which is why it can sound sure and still be wrong.",
+  builder:"Text is broken into tokens (word pieces). The model predicts the next token using everything in its context window: your messages, any files you share, and hidden instructions from the app. There's some randomness, so the same prompt can give different answers. Its knowledge stops at a training cutoff unless it searches the web, and it remembers past chats only if a memory feature is on.",
+  engineer:"A transformer uses attention to weigh every token in the context against every other. It is pretrained on next-token prediction, then post-trained (instruction tuning, reinforcement learning from human and AI feedback) to be helpful and safe. An agent is a loop: the model proposes a tool call, the system runs it, the result returns to the context, and the model decides what's next. That loop makes agents useful, and also exposes them to prompt injection when they read untrusted content. Treat output as a draft, evaluate it with tests, and remember tokens cost money and time."
+};
+
+const AI_RULES = [
+  ["Privacy","Don't share full names, addresses, school names, passwords, or photos of other people. Use placeholders like 'my brother' or 'Person A'."],
+  ["Integrity","For school, follow your teacher's AI rules. Say what AI did. If you can't explain it, you don't own it yet."],
+  ["Age and accounts","Use your own age-appropriate account, not a shared adult one. Check each tool's minimum age."],
+  ["Humans decide","AI can brainstorm, explain, code, or debug. Humans verify, test, and decide, especially for anything involving tools, electricity, or money."]
+];
+
+const ENGINEER_SPEC = `# Spec: Gift Budget Calculator
+## Users
+- Our family, on phones and laptops
+
+## Inputs
+- Budget limit ($, > 0)
+- List of items: name, category, cost ($, >= 0)
+
+## Outputs
+- Total cost, money left
+- Status: "Under budget" | "Exactly on budget" | "Over by $X"
+- Total per category
+
+## Edge cases
+- Empty list, zero budget, negative cost (reject), cost with cents
+
+## Acceptance tests
+- budget 300, items [120, 80.50, 99.50] -> total 300.00, "Exactly on budget"
+- budget 100, items [60, 55] -> "Over by $15.00"
+- negative cost -> error message, nothing saved`;
+
+const ENGINEER_TEST = `# test_budget.py  (run with: pytest)
+from budget import summarize
+
+def test_exactly_on_budget():
+    r = summarize(300, [120, 80.50, 99.50])
+    assert r["total"] == 300.00
+    assert r["status"] == "Exactly on budget"
+
+def test_over_budget():
+    assert summarize(100, [60, 55])["status"] == "Over by $15.00"`;
+
+/* =========================================================
+   STATE + STORAGE
+   ========================================================= */
+const KEY = "island-maker-quest-xmas-v1";
+const blankProfile = () => ({checks:{}, notes:{}, badges:{}, modes:{}});
+let state = { active:null, profiles:{explorer:blankProfile(), builder:blankProfile(), engineer:blankProfile()} };
+/* Storage: Claude's artifact storage when available, otherwise this
+   browser's local storage, so progress stays on each device. */
+const hasArtifactStore = !!(window.storage && typeof window.storage.get === "function");
+const hasLocal = (()=>{ try{ const t="__imq_test"; localStorage.setItem(t,"1"); localStorage.removeItem(t); return true; }catch(e){ return false; } })();
+const persistent = hasArtifactStore || hasLocal;
+let justLit = null;
+
+async function readStore(){
+  if(hasArtifactStore){
+    try{ const r = await window.storage.get(KEY, false); if(r && r.value) return r.value; }catch(e){}
+  }
+  if(hasLocal){ try{ return localStorage.getItem(KEY); }catch(e){} }
+  return null;
+}
+async function writeStore(text){
+  if(hasArtifactStore){
+    try{ const r = await window.storage.set(KEY, text, false); if(r) return true; }catch(e){}
+  }
+  if(hasLocal){ try{ localStorage.setItem(KEY, text); return true; }catch(e){} }
+  return false;
+}
+async function loadState(){
+  const raw = await readStore();
+  if(raw){ try{ mergeState(JSON.parse(raw)); }catch(e){ /* ignore damaged save */ } }
+}
+function mergeState(s){
+  if(!s || typeof s !== "object" || !s.profiles) throw new Error("Not a Quest backup");
+  for(const p of PATH_ORDER){
+    const src = s.profiles[p] || {};
+    state.profiles[p] = { checks:src.checks||{}, notes:src.notes||{}, badges:src.badges||{}, modes:src.modes||{} };
+  }
+  state.active = PATHS[s.active] ? s.active : state.active;
+}
+let saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    if(!persistent){ setSaveStatus(false); return; }
+    const ok = await writeStore(JSON.stringify(state));
+    setSaveStatus(ok, !ok);
+  }, 400);
+}
+function setSaveStatus(ok, failed){
+  const el = document.getElementById("saveStatus");
+  el.classList.toggle("ok", ok);
+  el.querySelector("span").textContent = ok
+    ? (hasArtifactStore ? "Progress saved" : "Progress saved on this device")
+    : failed ? "Couldn't save on this device (private browsing or storage full?). Download a backup to keep your work."
+    : "This browser can't save progress (private browsing?). Download a backup to keep it.";
+}
+
+const prof = () => state.profiles[state.active];
+const isChecked = id => !!prof().checks[id];
+function setCheck(id, v){ if(v) prof().checks[id]=true; else delete prof().checks[id]; save(); }
+
+function resolveMission(m, pathKey){
+  if(!m.modes) return Object.assign({sp:`m${m.id}`}, m);
+  const p = state.profiles[pathKey||state.active];
+  const mode = (p.modes && m.modes[p.modes[m.id]]) ? p.modes[m.id] : m.defaultMode;
+  return Object.assign({}, m, m.modes[mode], {mode, sp: mode===m.defaultMode ? `m${m.id}` : `m${m.id}${mode[0]}`});
+}
+function missionProgress(m0, pathKey){
+  const m = resolveMission(m0, pathKey);
+  const p = state.profiles[pathKey||state.active];
+  const n = m.paths[pathKey||state.active].steps.length;
+  let d = 0; for(let i=0;i<n;i++) if(p.checks[`${m.sp}-s${i}`]) d++;
+  return {done:d, total:n, badge:!!p.badges[m.id]};
+}
+function badgeCount(pathKey){ const p=state.profiles[pathKey]; return MISSIONS.filter(m=>p.badges[m.id]).length; }
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\{\{(.+?)\}\}/g, "<code>$1</code>");
+const plain = s => String(s).replace(/\{\{(.+?)\}\}/g, "$1");
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+function checkItem(id, html, extraClass){
+  return `<li><label class="check ${extraClass||""}"><input type="checkbox" data-check="${id}" ${isChecked(id)?"checked":""}><span>${html}</span></label></li>`;
+}
+
+function ornamentSVG(color, label, lit){
+  const fill = lit===false ? "none" : color;
+  const stroke = lit===false ? "var(--candle)" : "rgba(0,0,0,.15)";
+  return `<svg viewBox="0 0 50 62" class="orn" aria-hidden="true">
+    <rect x="19" y="2" width="12" height="9" rx="2" fill="var(--candle)"/>
+    <circle cx="25" cy="36" r="22" fill="${fill}" stroke="${stroke}" stroke-width="2" ${lit===false?'stroke-dasharray="4 3"':''}/>
+    ${lit===false?"":`<path d="M11 30 Q25 22 39 30" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none"/><path d="M9 40 Q25 48 41 40" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/><ellipse cx="17" cy="27" rx="5" ry="3" fill="rgba(255,255,255,.5)" transform="rotate(-30 17 27)"/>`}
+    ${label?`<text x="25" y="37" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="${lit===false?'var(--ink-soft)':'#fff'}" font-family="Atkinson Hyperlegible, sans-serif">${label}</text>`:""}
+  </svg>`;
+}
+
+const ICONS = {
+  board:`<path d="M36 6c10 8 14 26 8 44-3 9-9 16-8 16s-5-7-8-16C22 32 26 14 36 6z" fill="var(--frost)" stroke="var(--spruce)" stroke-width="2.5"/><path d="M36 10v52" stroke="var(--cranberry)" stroke-width="2.5"/><circle cx="36" cy="16" r="3" fill="var(--bg)" stroke="var(--spruce)" stroke-width="2"/>`,
+  game:`<rect x="8" y="22" width="56" height="32" rx="14" fill="var(--frost)" stroke="var(--spruce)" stroke-width="2.5"/><path d="M22 32v12M16 38h12" stroke="var(--spruce)" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="34" r="3.5" fill="var(--cranberry)"/><circle cx="54" cy="41" r="3.5" fill="var(--candle)"/>`,
+  sheet:`<rect x="12" y="10" width="48" height="52" rx="4" fill="var(--frost)" stroke="var(--spruce)" stroke-width="2.5"/><path d="M12 24h48M12 36h48M12 48h48M30 10v52" stroke="var(--spruce)" stroke-width="2"/><rect x="34" y="40" width="22" height="5" rx="1" fill="var(--cranberry)"/>`,
+  bike:`<circle cx="18" cy="46" r="12" fill="none" stroke="var(--spruce)" stroke-width="2.5"/><circle cx="54" cy="46" r="12" fill="none" stroke="var(--spruce)" stroke-width="2.5"/><path d="M18 46l12-20h16l8 20M30 26l8 20h-20M44 20h6" stroke="var(--cranberry)" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
+  bulb:`<path d="M8 18 Q36 34 64 18" stroke="var(--spruce)" stroke-width="2" fill="none"/><g><rect x="18" y="22" width="6" height="5" fill="var(--spruce)"/><path d="M21 27c-6 4-6 14 0 18 6-4 6-14 0-18z" fill="var(--cranberry)"/></g><g><rect x="33" y="27" width="6" height="5" fill="var(--spruce)"/><path d="M36 32c-6 4-6 14 0 18 6-4 6-14 0-18z" fill="var(--candle)"/></g><g><rect x="48" y="22" width="6" height="5" fill="var(--spruce)"/><path d="M51 27c-6 4-6 14 0 18 6-4 6-14 0-18z" fill="#3E6E8C"/></g>`,
+  sign:`<path d="M36 6v8" stroke="var(--spruce)" stroke-width="2"/><path d="M8 26c0-8 56-8 56 0v18c0 8-56 8-56 0z" fill="var(--frost)" stroke="var(--spruce)" stroke-width="2.5"/><path d="M18 34h36" stroke="var(--cranberry)" stroke-width="3" stroke-linecap="round"/><path d="M24 50v8M48 50v8" stroke="var(--spruce)" stroke-width="2.5" stroke-linecap="round"/><path d="M22 14l14-8 14 8" fill="none" stroke="var(--spruce)" stroke-width="2"/>`,
+  spark:`<path d="M36 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="var(--candle)" stroke="var(--gold)" stroke-width="1.5"/><path d="M58 46l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="var(--cranberry)"/><circle cx="16" cy="54" r="4" fill="var(--spruce)"/>`
+};
+const icon = (k, cls) => `<svg viewBox="0 0 72 72" class="${cls||"icon"}" aria-hidden="true">${ICONS[k]}</svg>`;
+
+/* =========================================================
+   TREE
+   ========================================================= */
+const ORN_POS = [[150,118],[120,168],[184,180],[100,236],[160,244],[214,262],[134,306]];
+function treeSVG(pathKey){
+  const p = state.profiles[pathKey];
+  const all = MISSIONS.every(m=>p.badges[m.id]);
+  const orns = MISSIONS.map((m,i)=>{
+    const [x,y] = ORN_POS[i]; const lit = !!p.badges[m.id]; const c = ORN_COLORS[i];
+    const label = `Mission ${m.id}: ${m.title}. ${lit?"Badge earned":"Not earned yet"}`;
+    return `<a href="#/m/${m.id}" aria-label="${esc(label)}">
+      <g class="${lit?"orn-lit":"orn-empty"} ${justLit===m.id?"just-lit":""}">
+        <circle class="glow" cx="${x}" cy="${y}" r="26" fill="${c}" filter="url(#blur)"/>
+        <line x1="${x}" y1="${y-24}" x2="${x}" y2="${y-17}" stroke="var(--candle)" stroke-width="3"/>
+        <circle class="body" cx="${x}" cy="${y}" r="16" ${lit?`fill="${c}"`:""}/>
+        ${lit?`<ellipse cx="${x-6}" cy="${y-6}" rx="4" ry="2.4" fill="rgba(255,255,255,.55)" transform="rotate(-35 ${x-6} ${y-6})"/>`:""}
+        <text x="${x}" y="${y+1}">${m.id}</text>
+      </g></a>`;
+  }).join("");
+  return `<svg class="tree" viewBox="0 0 300 380" role="group" aria-label="Badge tree: ${badgeCount(pathKey)} of 7 ornaments hung">
+    <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <rect x="136" y="330" width="28" height="34" fill="#6B4A2F"/>
+    <path d="M150 70 L210 150 L185 150 L240 220 L210 220 L262 300 L38 300 L90 220 L60 220 L115 150 L90 150 Z" fill="var(--tree)"/>
+    <path d="M150 70 L210 150 L185 150 L240 220 L210 220 L262 300 L150 300 Z" fill="rgba(0,0,0,.12)"/>
+    <path d="M34 300 L266 300 L250 334 L50 334 Z" fill="var(--tree-dark)"/>
+    <path d="M70 196 Q150 230 232 196" stroke="var(--candle)" stroke-width="1.5" fill="none" stroke-dasharray="2 5"/>
+    <path d="M56 276 Q150 316 246 276" stroke="var(--candle)" stroke-width="1.5" fill="none" stroke-dasharray="2 5"/>
+    <path d="M106 140 Q150 160 196 140" stroke="var(--candle)" stroke-width="1.5" fill="none" stroke-dasharray="2 5"/>
+    <path class="${all?"star-on twinkle":"star-off"}" d="M150 22l9 20 22 2-17 14 5 22-19-12-19 12 5-22-17-14 22-2z"/>
+    ${orns}
+  </svg>`;
+}
+
+/* =========================================================
+   VIEWS
+   ========================================================= */
+const app = document.getElementById("app");
+
+function viewPicker(){
+  const cards = PATH_ORDER.map(k=>{
+    const P = PATHS[k]; const b = badgeCount(k);
+    return `<button class="path" type="button" data-pick="${k}">
+      ${ornamentSVG(P.color, "")}
+      <strong>${P.name}</strong><span class="grade">${P.grade}</span>
+      <span class="desc">${P.desc}</span>
+      <span class="prog">${b ? `${b} of 7 ornaments hung` : "Not started"}</span>
+    </button>`;
+  }).join("");
+  return `<section class="hero">
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <h1>The Great Island Maker Quest</h1>
+      <p class="ed">Christmas Edition</p>
+      <p>Seven hands-on missions in building, coding, fixing, and exploring, set on a West Coast Christmas. Work at your own pace, earn an ornament for each mission, and light the star at the top.</p>
+      <svg class="drift" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q120 20 260 50 T520 44 T780 52 T1000 36 V90 H0Z" fill="var(--bg)"/></svg>
+    </section>
+    <h2 style="margin-top:0">Who's questing today?</h2>
+    <p class="muted">Pick your path. You can peek at the other paths inside every mission, and switch any time.</p>
+    <div class="paths">${cards}</div>
+    <p class="small muted" style="margin-top:22px">Grown-ups: read <a href="#/start">Start here</a> together before the first hands-on session. It has the family safety charter and the materials list.</p>`;
+}
+
+function viewMap(){
+  const P = PATHS[state.active]; const b = badgeCount(state.active);
+  const rows = MISSIONS.map((m,i)=>{
+    const pr = missionProgress(m);
+    return `<li><a class="mrow" href="#/m/${m.id}">
+      <span class="n ${pr.badge?"lit":""}" style="${pr.badge?`background:${ORN_COLORS[i]}`:""}">${m.id}</span>
+      <span><span class="t">${esc(m.title)}</span><span class="s">${esc(m.tagline)}</span></span>
+      <span class="p">${pr.badge?`<b>Ornament hung</b>`:`${pr.done} of ${pr.total} steps`}<span class="meter"><i style="width:${pr.done/pr.total*100}%"></i></span></span>
+    </a></li>`;
+  }).join("");
+  const charterDone = isChecked("charter-me");
+  return `<div class="map">
+    <figure class="tree-wrap" style="margin:0">
+      ${treeSVG(state.active)}
+      <figcaption>${b===7?"Every ornament is hung. The star is yours, Island Maker Champion!":`${b} of 7 ornaments hung. Finish a mission's challenge to hang its ornament.`}</figcaption>
+    </figure>
+    <div>
+      <h1 style="font-size:clamp(1.9rem,5vw,2.6rem)">${P.name} quest map</h1>
+      <p class="lede">${P.grade}. ${P.desc}</p>
+      <ul class="mlist">
+        <li><a class="mrow" href="#/start">
+          <span class="n ${charterDone?"lit":""}" style="${charterDone?"background:var(--spruce)":""}">✓</span>
+          <span><span class="t">Start here</span><span class="s">Welcome, family safety charter, and materials.</span></span>
+          <span class="p">${charterDone?"<b>Signed</b>":"Sign before hands-on work"}</span></a></li>
+        ${rows}
+        <li><a class="mrow" href="#/expo">
+          <span class="n">★</span>
+          <span><span class="t">Christmas Maker Expo</span><span class="s">Bring all seven missions together and show the family.</span></span>
+          <span class="p">${b===7?"<b>Ready</b>":"Finale"}</span></a></li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function viewStart(){
+  const P = PATHS[state.active];
+  const digital = ["Laptop, Chromebook, or tablet","Tinkercad account","Scratch account or offline editor","Google Sheets","An AI assistant on an age-appropriate account","Slicer software (if you have a 3D printer)","VS Code and GitHub (Builder and Innovator)"];
+  const maker = ["3D printer and PLA in festive colours, or building blocks (Lego or similar)","Sandpaper, clamps, ruler, square","Wood blanks, wood burner, glue","Hooks, screws, small drill","Bike pump, basic tools, bike lights","Multimeter, batteries, battery-powered LED lights"];
+  return `<div class="read">
+    <h1>Welcome, Island Makers</h1>
+    <p class="lede">Your mission: turn the holiday break into hands-on engineering skills. Three makers, three paths, one family workshop.</p>
+    <div class="two" style="margin-top:18px">
+      ${PATH_ORDER.map(k=>`<div class="panel" style="border-top:4px solid ${PATHS[k].color}"><h3>${PATHS[k].name}</h3><p class="small muted" style="margin:0 0 6px">${PATHS[k].grade}</p><p style="margin:0">${PATHS[k].desc}</p></div>`).join("")}
+    </div>
+    <p style="margin-top:18px"><b>Quest rule:</b> everyone takes part at a comfortable level. Levelling up is optional.</p>
+    <ul class="values"><li>Be curious</li><li>Be safe</li><li>Be kind when helping</li><li>Test before trusting</li><li>Celebrate useful mistakes</li></ul>
+
+    <h2>How it works</h2>
+    <p>Each mission has a story, a materials list, a workshop plan of about 1 to 2 hours, and a challenge written for your path. Tick off your five challenge steps, try the AI lab, and fill in the logbook. Finish the challenge to hang that mission's ornament on your tree. Hang all seven to light the star.</p>
+
+    <h2>Family safety charter</h2>
+    <p class="muted">Read this together before the first hands-on session.</p>
+    <div class="rules">
+      <div class="r"><h3>The non-negotiables</h3><p>Safety glasses for shop work. Ventilation for wood burning and 3D printing. Adult supervision for hot tools, drills, cutting, electricity, water, and outdoor activities.</p></div>
+      <div class="r"><h3>Tool rule</h3><p>Clamp work whenever possible. Keep hands away from cutting, drilling, and burning paths. Hot tools go back in their stands.</p></div>
+      <div class="r"><h3>Electricity rule</h3><p>Stick to low-voltage DC: batteries, LEDs, flashlights, USB cables, battery-powered lights. Plug-in lights and outlet testing are adult-only and optional.</p></div>
+      <div class="r"><h3>AI rule</h3><p>AI can help brainstorm, explain, code, or debug. Humans verify, test, and decide. Never share personal details or other people's photos with an AI tool.</p></div>
+    </div>
+    <p style="margin-top:16px"><b>Sign-off:</b> we will build slowly, ask before using tools, and treat mistakes as data.</p>
+    <ul class="checks">
+      ${checkItem("charter-me", `I agree (${P.name})`)}
+      ${checkItem("charter-adult", "An adult guide has read this with me")}
+    </ul>
+
+    <h2>Tools and materials</h2>
+    <p class="muted">Gather once, then customize for each mission.</p>
+    <div class="cols">
+      <div><h3>Digital kit</h3><ul class="checks">${digital.map((t,i)=>checkItem(`kit-d${i}`, esc(t))).join("")}</ul></div>
+      <div><h3>Maker kit</h3><ul class="checks">${maker.map((t,i)=>checkItem(`kit-m${i}`, esc(t))).join("")}</ul></div>
+    </div>
+    <div class="pager"><span></span><a class="btn" href="#/m/1">Begin Mission 1</a></div>
+  </div>`;
+}
+
+function calcHTML(kind){
+  if(kind==="print") return `<div class="calc" data-calc="print">
+    <h3>Print cost calculator</h3>
+    <p class="small muted" style="margin-top:0">Your slicer shows grams and print time after slicing. Enter them here.</p>
+    <div class="grid">
+      <div><label for="pc-g">Filament used (g)</label><input id="pc-g" type="number" inputmode="decimal" min="0" step="0.1" value="12"></div>
+      <div><label for="pc-kg">Spool price ($ per kg)</label><input id="pc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="25"></div>
+      <div><label for="pc-h">Print time (hours)</label><input id="pc-h" type="number" inputmode="decimal" min="0" step="0.1" value="1.2"></div>
+      <div><label for="pc-w">Average power (W)</label><input id="pc-w" type="number" inputmode="decimal" min="0" step="10" value="120"></div>
+      <div><label for="pc-r">Electricity ($ per kWh)</label><input id="pc-r" type="number" inputmode="decimal" min="0" step="0.01" value="0.13"></div>
+      <div><label for="pc-n">How many ornaments</label><input id="pc-n" type="number" inputmode="numeric" min="1" step="1" value="10"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><b data-o="one">–</b>per ornament</div>
+      <div><b data-o="batch">–</b>for the batch</div>
+      <div><b data-o="split">–</b>filament / electricity</div>
+      <div><b data-o="time">–</b>total printer time</div>
+    </div>
+    <p class="note">Average power is a guess: check your plug-in power meter if you have one. Your local electricity rate is on the power bill.</p>
+  </div>`;
+  if(kind==="gear") return `<div class="calc" data-calc="gear">
+    <h3>Gear calculator</h3>
+    <div class="grid">
+      <div><label for="gc-f">Chainring teeth (front)</label><input id="gc-f" type="number" inputmode="numeric" min="10" step="1" value="34"></div>
+      <div><label for="gc-r">Cog teeth (rear)</label><input id="gc-r" type="number" inputmode="numeric" min="8" step="1" value="28"></div>
+      <div><label for="gc-w">Wheel and tire</label><select id="gc-w">
+        <option value="2105">700 x 25c</option><option value="2168" selected>700 x 35c</option><option value="2224">700 x 45c</option>
+        <option value="2068">26 x 2.1</option><option value="2180">27.5 x 2.25</option><option value="2288">29 x 2.2</option><option value="1590">20 x 1.75</option></select></div>
+      <div><label for="gc-c">Cadence (pedal rpm)</label><input id="gc-c" type="number" inputmode="numeric" min="10" step="5" value="90"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><b data-o="ratio">–</b>gear ratio</div>
+      <div><b data-o="gi">–</b>gear inches</div>
+      <div><b data-o="dev">–</b>metres per pedal turn</div>
+      <div><b data-o="speed">–</b>speed at that cadence</div>
+    </div>
+    <p class="note">Ratio = front ÷ rear. Gear inches = ratio × wheel diameter in inches. Speed = metres per turn × rpm × 60 ÷ 1000. Wheel circumferences are typical values; measure yours with a roll-out for accuracy.</p>
+  </div>`;
+  if(kind==="led") return `<div class="calc" data-calc="led">
+    <h3>LED resistor calculator</h3>
+    <div class="grid">
+      <div><label for="lc-v">Supply voltage (V)</label><input id="lc-v" type="number" inputmode="decimal" min="0" step="0.1" value="5"></div>
+      <div><label for="lc-c">LED colour</label><select id="lc-c">
+        <option value="2.0" selected>Red (about 2.0 V)</option><option value="2.1">Yellow (about 2.1 V)</option><option value="3.0">Green (about 3.0 V)</option><option value="3.1">Blue or white (about 3.1 V)</option></select></div>
+      <div><label for="lc-n">LEDs in series</label><input id="lc-n" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+      <div><label for="lc-i">Target current (mA)</label><input id="lc-i" type="number" inputmode="decimal" min="1" step="1" value="15"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><b data-o="r">–</b>exact resistance</div>
+      <div><b data-o="std">–</b>next standard (E12) value</div>
+      <div><b data-o="ia">–</b>actual current</div>
+      <div><b data-o="p">–</b>resistor power</div>
+    </div>
+    <p class="note" data-o="msg">R = (supply − LEDs × forward voltage) ÷ current. Rounding up to a standard value keeps the current a little below target, which is the safe direction.</p>
+  </div>`;
+  if(kind==="blocks") return `<div class="calc" data-calc="blocks">
+    <h3>Block converter</h3>
+    <p class="small muted" style="margin-top:0">Turn a size in millimetres into studs and layers for your blocks.</p>
+    <div class="grid">
+      <div><label for="bc-sys">Block system</label><select id="bc-sys">
+        <option value="8|3.2" selected>Lego (plates)</option><option value="8|9.6">Lego (bricks only)</option><option value="16|19.2">Duplo</option><option value="custom">My own measurements</option></select></div>
+      <div><label for="bc-p">Stud spacing (mm)</label><input id="bc-p" type="number" inputmode="decimal" min="1" step="0.1" value="8"></div>
+      <div><label for="bc-h">Layer height (mm)</label><input id="bc-h" type="number" inputmode="decimal" min="0.5" step="0.1" value="3.2"></div>
+      <div><label for="bc-l">Length (mm)</label><input id="bc-l" type="number" inputmode="decimal" min="0" step="1" value="96"></div>
+      <div><label for="bc-w">Width (mm)</label><input id="bc-w" type="number" inputmode="decimal" min="0" step="1" value="40"></div>
+      <div><label for="bc-t">Thickness (mm)</label><input id="bc-t" type="number" inputmode="decimal" min="0" step="0.1" value="6.4"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><b data-o="sl">–</b>studs long</div>
+      <div><b data-o="sw">–</b>studs wide</div>
+      <div><b data-o="ly">–</b>layers thick</div>
+      <div><b data-o="cells">–</b>1x1 cells (before rounding the ends)</div>
+    </div>
+    <p class="note" data-o="bmsg">Sizes are rounded to the nearest whole stud and layer. The real build size is shown so you can compare it to your plan.</p>
+  </div>`;
+  return "";
+}
+
+function wireCalcs(){
+  const num = id => parseFloat(document.getElementById(id)?.value);
+  const set = (root,k,v) => { const el=root.querySelector(`[data-o="${k}"]`); if(el) el.textContent=v; };
+  const money = v => isFinite(v) ? "$" + v.toFixed(2) : "–";
+  document.querySelectorAll(".calc").forEach(root=>{
+    const kind = root.dataset.calc;
+    const run = ()=>{
+      if(kind==="print"){
+        const g=num("pc-g"), kg=num("pc-kg"), h=num("pc-h"), w=num("pc-w"), r=num("pc-r"), n=Math.max(1,Math.round(num("pc-n")||1));
+        const fil=g/1000*kg, el=w/1000*h*r, one=fil+el;
+        set(root,"one",money(one)); set(root,"batch",money(one*n));
+        set(root,"split",isFinite(fil)&&isFinite(el)?`${money(fil)} / ${money(el)}`:"–");
+        const th=h*n; set(root,"time",isFinite(th)?`${Math.floor(th)} h ${Math.round((th%1)*60)} min`:"–");
+      }
+      if(kind==="gear"){
+        const f=num("gc-f"), rr=num("gc-r"), circ=num("gc-w"), cad=num("gc-c");
+        const ratio=f/rr, dia=circ/Math.PI/25.4, gi=ratio*dia, dev=ratio*circ/1000, sp=dev*cad*60/1000;
+        set(root,"ratio",isFinite(ratio)?ratio.toFixed(2)+" : 1":"–");
+        set(root,"gi",isFinite(gi)?gi.toFixed(1)+" in":"–");
+        set(root,"dev",isFinite(dev)?dev.toFixed(2)+" m":"–");
+        set(root,"speed",isFinite(sp)?sp.toFixed(1)+" km/h":"–");
+      }
+      if(kind==="blocks"){
+        const sys=document.getElementById("bc-sys");
+        if(!root._wired){ root._wired=true; sys.addEventListener("change",()=>{ if(sys.value!=="custom"){ const [pp,hh]=sys.value.split("|"); document.getElementById("bc-p").value=pp; document.getElementById("bc-h").value=hh; } }); }
+        const pitch=num("bc-p"), lh=num("bc-h"), L=num("bc-l"), W=num("bc-w"), T=num("bc-t");
+        const sl=Math.max(1,Math.round(L/pitch)), sw=Math.max(1,Math.round(W/pitch)), ly=Math.max(1,Math.round(T/lh));
+        const ok=[pitch,lh,L,W,T].every(v=>isFinite(v)&&v>0);
+        set(root,"sl",ok?sl:"–"); set(root,"sw",ok?sw:"–"); set(root,"ly",ok?ly:"–"); set(root,"cells",ok?sl*sw*ly:"–");
+        const msg=root.querySelector('[data-o="bmsg"]');
+        msg.textContent = ok ? `Real build size: about ${(sl*pitch).toFixed(0)} x ${(sw*pitch).toFixed(0)} x ${(ly*lh).toFixed(1)} mm. Sizes are rounded to the nearest whole stud and layer.` : "Enter sizes above 0.";
+      }
+      if(kind==="led"){
+        const v=num("lc-v"), vf=num("lc-c"), n=Math.max(1,Math.round(num("lc-n")||1)), i=num("lc-i")/1000;
+        const head=v-n*vf; const msg=root.querySelector('[data-o="msg"]');
+        if(!(head>0) || !(i>0)){
+          ["r","std","ia","p"].forEach(k=>set(root,k,"–"));
+          msg.textContent = head<=0 ? `Not enough voltage: ${n} LED${n>1?"s":""} need about ${(n*vf).toFixed(1)} V, more than the ${v} V supply. Use fewer LEDs in series or a higher supply.` : "Enter a current above 0 mA.";
+          return;
+        }
+        msg.textContent="R = (supply − LEDs × forward voltage) ÷ current. Rounding up to a standard value keeps the current a little below target, which is the safe direction.";
+        const R=head/i; const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+        let std=null; for(let d=0; d<7 && !std; d++){ for(const e of E12){ const val=e*Math.pow(10,d); if(val>=R-1e-9){ std=val; break; } } }
+        const ia=head/std, p=ia*ia*std;
+        const ohm = x => x>=1000 ? (x/1000).toFixed(x%1000?1:0)+" kΩ" : Math.round(x)+" Ω";
+        set(root,"r",ohm(R)); set(root,"std",ohm(std)); set(root,"ia",(ia*1000).toFixed(1)+" mA");
+        set(root,"p",(p*1000).toFixed(0)+" mW" + (p>0.125?" (use ½ W)":" (¼ W is fine)"));
+      }
+    };
+    root.addEventListener("input", run); root.addEventListener("change", run); run();
+  });
+}
+
+function toolLabel(t, k){
+  if(typeof t==="string") return esc(t);
+  const all = t.for.length===PATH_ORDER.length;
+  const tags = all ? `<span class="ptag all">All paths</span>`
+    : t.for.map(p=>`<span class="ptag ${p===k?"mine":""}" style="--pc:${PATHS[p].color}">${PATHS[p].name}</span>`).join("");
+  return `${esc(t.t)} <span class="ptags">${tags}</span>`;
+}
+
+function modeChoiceHTML(m){
+  const c = m.modeChoice;
+  return `<div class="modepick" role="radiogroup" aria-labelledby="mode-q">
+    <h3 id="mode-q">${esc(c.q)}</h3>
+    <div class="modeopts">${Object.entries(c.options).map(([k,o])=>`<button type="button" role="radio" aria-checked="${m.mode===k}" class="modeopt ${m.mode===k?"on":""}" data-mode="${k}" data-mid="${m.id}"><strong>${esc(o.label)}</strong><span>${esc(o.note)}</span></button>`).join("")}</div>
+    <p class="small muted" style="margin:8px 0 0">${esc(c.hint)}</p>
+  </div>`;
+}
+
+function pathTag(m, k){
+  const P = PATHS[k]; const pp = m.paths[k];
+  const pr = missionProgress(m, k);
+  return `<div class="tagw"><span class="string" aria-hidden="true"></span><div class="tagf"><div class="tag">
+    <span class="hole" aria-hidden="true"></span>
+    <span class="who-for">For the ${P.name}</span>
+    <h3>${fmt(pp.goal)}</h3>
+    <ol>${pp.steps.map((s,i)=>checkItem(`${m.sp}-s${i}`, `<span class="stepn">${i+1}</span> ${fmt(s)}`)).join("")}</ol>
+    <p class="stretch"><b>Stretch goal:</b> ${fmt(pp.stretch)}</p>
+    <p class="tag-progress" data-progress>${pr.done} of ${pr.total} steps done</p>
+  </div></div></div>`;
+}
+
+function viewMission(id){
+  const m0 = MISSIONS.find(x=>x.id===id); if(!m0) return viewMap();
+  const m = resolveMission(m0);
+  const k = state.active; const P = PATHS[k]; const pp = m.paths[k];
+  const others = PATH_ORDER.filter(x=>x!==k);
+  const pr = missionProgress(m);
+  const notes = prof().notes;
+  const note = key => esc(notes[`m${m.id}-${key}`]||"");
+  const color = ORN_COLORS[m.id-1];
+  const extraAI = m.id===7 ? `
+    <h2 id="now">AI in 2026: what changed</h2>
+    <p class="muted">The original workbook mentioned ChatGPT, Copilot, and GitHub Copilot as chat helpers. Here's where things stand now.</p>
+    <div class="guide">${AI_NOW.map(([h,t])=>`<div class="callout" style="margin:0"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>
+    <h2 id="how">How it works, at your level</h2>
+    <p>${esc(HOW_AI_WORKS[k])}</p>
+    <details class="peek"><summary>Read the other levels</summary><div class="in">
+      ${others.map(o=>`<div class="alt"><h4>${PATHS[o].name}</h4><p class="small">${esc(HOW_AI_WORKS[o])}</p></div>`).join("")}
+    </div></details>
+    <h2>Ground rules</h2>
+    <div class="rules">${AI_RULES.map(([h,t])=>`<div class="r"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>
+    ${k==="engineer" ? `<h2>Innovator starter kit</h2>
+      <p>Agents do their best work against a clear spec and tests. Adapt this spec, then make the agent satisfy the tests rather than the other way round.</p>
+      <pre class="code"><code>${esc(ENGINEER_SPEC)}</code></pre>
+      <pre class="code"><code>${esc(ENGINEER_TEST)}</code></pre>
+      <p><button class="btn ghost sm copy" type="button" data-copy="spec">Copy spec</button> <button class="btn ghost sm copy" type="button" data-copy="test">Copy tests</button></p>` : ""}
+  ` : "";
+
+  return `<article class="read">
+    <header class="mhead">
+      <div><span class="num">Mission ${m.id} of 7</span><h1>${esc(m.title)}</h1></div>
+      ${icon(m.icon)}
+    </header>
+    <p class="badge-line">Badge: <b>${esc(m.badge)}</b>${pr.badge?" (earned)":""}</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#sec-challenge">Your challenge</a><a href="#sec-guide">Workshop guide</a>${m.calc?`<a href="#sec-tool">Calculator</a>`:""}<a href="#sec-ai">AI lab</a><a href="#sec-log">Logbook</a>
+    </nav>
+    <p class="story">${esc(m.story)}</p>
+    ${m.modeChoice ? modeChoiceHTML(m) : ""}
+    <h2>Why this mission matters</h2>
+    <ul class="why">${m.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+    ${m.safety?`<div class="callout warn"><h3>Safety first</h3><p>${esc(m.safety)}</p></div>`:""}
+    <h2>Gear checklist</h2>
+    ${m.tools.some(t=>typeof t==="object")?`<p class="muted small">Tags show which path needs each item. Your path is filled in; items for other paths are faded.</p>`:""}
+    <ul class="checks ${m.tools.some(t=>typeof t==="object")?"":"cols"}">${m.tools.map((t,i)=>checkItem(`${m.sp}-t${i}`, toolLabel(t, k), (typeof t==="object" && !t.for.includes(k))?"not-mine":"")).join("")}</ul>
+
+    <h2 id="sec-challenge">Your challenge</h2>
+    <p class="muted">Everyone can start as an Explorer and level up when ready.</p>
+    ${pathTag(m,k)}
+    <details class="peek"><summary>Peek at the other paths</summary><div class="in">
+      ${others.map(o=>`<div class="alt"><h4>${PATHS[o].name}: ${fmt(m.paths[o].goal)}</h4><ol class="small">${m.paths[o].steps.map(s=>`<li>${fmt(s)}</li>`).join("")}</ol></div>`).join("")}
+    </div></details>
+
+    <h2 id="sec-guide">Workshop guide</h2>
+    <p class="muted">About 1 to 2 hours. The times below are a guide, not a race.</p>
+    <ol class="flow">${m.flow.map(([t,min],i)=>`<li><span class="k">${i+1}</span><span>${esc(t)}</span><span class="min">${min} min</span></li>`).join("")}</ol>
+    <div class="guide" style="margin-top:14px">
+      ${m.guide.map((g,i)=>`<details ${i===0?"open":""}><summary>${esc(g.h)}</summary><div class="in"><ul>${g.items.map(it=>`<li>${fmt(it)}</li>`).join("")}</ul></div></details>`).join("")}
+    </div>
+
+    ${m.calc?`<h2 id="sec-tool">Calculator</h2>${calcHTML(m.calc)}`:""}
+
+    ${extraAI}
+
+    <h2 id="sec-ai">AI lab</h2>
+    <p>Ask, build, test, improve, verify. Copy a prompt into your AI assistant and fill in the [brackets].</p>
+    ${m.aiNote?`<div class="callout"><h3>What's new</h3><p>${esc(m.aiNote)}</p></div>`:""}
+    <div class="prompts">
+      ${m.prompts[k].map((t,i)=>`<div class="prompt"><p>${esc(t)}</p><button class="btn ghost sm copy" type="button" data-copy-text="${esc(t)}">Copy prompt</button></div>`).join("")}
+    </div>
+    <div class="verify">
+      <h3>Verification habit</h3>
+      <ul class="checks">${VERIFY.map((v,i)=>checkItem(`m${m.id}-v${i}`, esc(v))).join("")}</ul>
+    </div>
+
+    <h2 id="sec-log">Logbook</h2>
+    <div class="log">
+      <div><label for="n-plan">My plan <span>What am I trying to make, fix, test, or learn?</span></label><textarea id="n-plan" data-note="m${m.id}-plan">${note("plan")}</textarea></div>
+      <div><label for="n-worked">What worked?</label><textarea id="n-worked" data-note="m${m.id}-worked">${note("worked")}</textarea></div>
+      <div><label for="n-failed">What failed or surprised me?</label><textarea id="n-failed" data-note="m${m.id}-failed">${note("failed")}</textarea></div>
+      <div><label for="n-improve">What would I improve next time?</label><textarea id="n-improve" data-note="m${m.id}-improve">${note("improve")}</textarea></div>
+    </div>
+
+    <section class="earn" id="earn">${earnInner(m)}</section>
+
+    <div class="pager">
+      ${m.id>1?`<a class="btn ghost" href="#/m/${m.id-1}">Mission ${m.id-1}</a>`:`<a class="btn ghost" href="#/start">Start here</a>`}
+      ${m.id<7?`<a class="btn ghost" href="#/m/${m.id+1}">Mission ${m.id+1}</a>`:`<a class="btn ghost" href="#/expo">Christmas Maker Expo</a>`}
+    </div>
+  </article>`;
+}
+
+function earnInner(m){
+  const pr = missionProgress(m); const color = ORN_COLORS[m.id-1];
+  if(pr.badge) return `${ornamentSVG(color, m.id)}<div><h3>${esc(m.badge)} ornament hung</h3><p>It's on your tree. Nice work.</p><a class="btn" href="#/map">See my tree</a> <button class="btn ghost sm" type="button" data-unearn="${m.id}">Take it down</button></div>`;
+  const ready = pr.done===pr.total;
+  return `${ornamentSVG(color, m.id, false)}<div><h3>Badge checkpoint</h3><p>${ready?"Challenge complete. One last look: what did you make, test, fix, or improve?":`Finish your challenge steps to hang this ornament. ${pr.done} of ${pr.total} done.`}</p><button class="btn" type="button" data-earn="${m.id}" ${ready?"":"disabled"}>Hang my ornament</button></div>`;
+}
+
+function viewExpo(){
+  const k = state.active; const b = badgeCount(k);
+  const notes = prof().notes; const note = key => esc(notes[`expo-${key}`]||"");
+  const items = ["Surfboard ornament (3D printed or built from blocks)","Scratch or Python holiday game","Google Sheets Christmas budget","Winter bike safety and maintenance checklist","Multimeter troubleshooting log","Surf Shack sign","AI-assisted app"];
+  return `<div class="read">
+    <h1>Christmas Maker Expo</h1>
+    <p class="lede">Bring the seven missions together into one family showcase. Pick an evening between Christmas and New Year, and set out everything you made.</p>
+    ${b===7?`<div class="callout"><h3>Island Maker Champion</h3><p>All seven ornaments are hung and your star is lit.</p></div>`:""}
+    <h2>The challenge</h2>
+    <p>Plan and present the ultimate West Coast winter adventure kit.</p>
+    <ul class="checks">${items.map((t,i)=>checkItem(`expo-${i}`, esc(t))).join("")}</ul>
+    <p><b>Expo format:</b> each maker shows something made, something fixed, something coded, and one improvement idea.</p>
+
+    <h2>Capstone app ideas</h2>
+    <p>Use GitHub Copilot or another AI assistant to create one small, useful tool.</p>
+    <div class="guide">
+      <details open><summary>Option A: Gift Budget Calculator</summary><div class="in"><p>Inputs: gifts, food, transport, activities, emergency fund. Output: total, money left, and an over or under budget message.</p></div></details>
+      <details><summary>Option B: Winter Bike Maintenance Reminder</summary><div class="in"><p>Inputs: last chain clean, tire pressure check, brake inspection, light charge. Output: a due or not-due checklist.</p></div></details>
+      <details><summary>Option C: Holiday Adventure Planner</summary><div class="in"><p>Inputs: trip name, budget, gear, activities. Output: a readiness score and packing checklist.</p></div></details>
+    </div>
+    <p><b>Innovator extension:</b> add a web interface, save data on the device, export a checklist, write tests, and publish it with GitHub Pages.</p>
+
+    <h2>Final reflection</h2>
+    <p class="muted">Build slowly. Test carefully. Laugh often. Improve the next version.</p>
+    <div class="log">
+      <div><label for="e-fav">My favourite mission was</label><textarea id="e-fav" data-note="expo-fav">${note("fav")}</textarea></div>
+      <div><label for="e-skill">The skill I want to keep practising</label><textarea id="e-skill" data-note="expo-skill">${note("skill")}</textarea></div>
+      <div><label for="e-next">One adventure I want to design next</label><textarea id="e-next" data-note="expo-next">${note("next")}</textarea></div>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#/m/7">Mission 7</a><a class="btn" href="#/map">Back to my tree</a></div>
+  </div>`;
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function route(){
+  const h = location.hash.replace(/^#\/?/, "");
+  const [seg, arg] = h.split("/");
+  let html, nav = "";
+  if(!state.active || seg===""){ html = viewPicker(); }
+  else if(seg==="map"){ html = viewMap(); nav="map"; }
+  else if(seg==="start"){ html = viewStart(); nav="start"; }
+  else if(seg==="expo"){ html = viewExpo(); nav="expo"; }
+  else if(seg==="m"){ html = viewMission(parseInt(arg,10)); }
+  else { html = viewMap(); nav="map"; }
+  app.innerHTML = html;
+  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  updateWho();
+  wireCalcs();
+  startSnow();
+  justLit = null;
+  window.scrollTo(0,0);
+  app.focus({preventScroll:true});
+}
+function updateWho(){
+  const btn = document.getElementById("whoBtn");
+  if(!state.active){ btn.hidden = true; return; }
+  const P = PATHS[state.active];
+  btn.hidden = false;
+  btn.innerHTML = `<span class="dot" style="background:${P.color}"></span>${P.name}<span class="sr">, switch path</span>`;
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+document.addEventListener("change", e=>{
+  const id = e.target.dataset && e.target.dataset.check;
+  if(!id) return;
+  setCheck(id, e.target.checked);
+  const mm = id.match(/^m(\d+)[a-z]?-s\d+$/);
+  if(mm){
+    const m = MISSIONS.find(x=>x.id===+mm[1]);
+    const pr = missionProgress(m);
+    const pEl = document.querySelector("[data-progress]"); if(pEl) pEl.textContent = `${pr.done} of ${pr.total} steps done`;
+    const earn = document.getElementById("earn"); if(earn) earn.innerHTML = earnInner(m);
+    if(pr.done===pr.total && !pr.badge) toast("Challenge complete. Hang your ornament below!");
+  }
+});
+document.addEventListener("input", e=>{
+  const key = e.target.dataset && e.target.dataset.note;
+  if(!key) return;
+  if(e.target.value) prof().notes[key] = e.target.value; else delete prof().notes[key];
+  save();
+});
+document.addEventListener("click", async e=>{
+  const md = e.target.closest("[data-mode]");
+  if(md){
+    const id=+md.dataset.mid; prof().modes = prof().modes||{}; prof().modes[id]=md.dataset.mode; save();
+    const y=window.scrollY; route(); window.scrollTo(0,y);
+    toast(md.dataset.mode==="blocks" ? "Switched to the building blocks plan" : "Switched to the 3D printer plan");
+    return;
+  }
+  const pick = e.target.closest("[data-pick]");
+  if(pick){ choosePath(pick.dataset.pick); return; }
+  const earn = e.target.closest("[data-earn]");
+  if(earn){
+    const id = +earn.dataset.earn; prof().badges[id] = true; save(); justLit = id;
+    toast(badgeCount(state.active)===7 ? "All seven! Your star is lit." : "Ornament hung on your tree!");
+    location.hash = "#/map"; return;
+  }
+  const un = e.target.closest("[data-unearn]");
+  if(un){ const id=+un.dataset.unearn; delete prof().badges[id]; save(); document.getElementById("earn").innerHTML = earnInner(MISSIONS.find(m=>m.id===id)); return; }
+  const cp = e.target.closest("[data-copy-text],[data-copy]");
+  if(cp){
+    const text = cp.dataset.copyText ?? (cp.dataset.copy==="spec" ? ENGINEER_SPEC : ENGINEER_TEST);
+    const ok = await copyText(text);
+    const old = cp.textContent; cp.textContent = ok ? "Copied" : "Select and copy manually"; setTimeout(()=>cp.textContent=old, 1600);
+  }
+});
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(_){
+    const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+function choosePath(k){
+  state.active = k; save();
+  const dlg = document.getElementById("pathDialog"); if(dlg.open) dlg.close();
+  const h = location.hash.replace(/^#\/?/, "");
+  if(h==="" ) location.hash = "#/map"; else route();
+  toast(`Questing as ${PATHS[k].name}`);
+}
+document.getElementById("whoBtn").addEventListener("click", ()=>{
+  document.getElementById("pdPaths").innerHTML = PATH_ORDER.map(k=>{
+    const P=PATHS[k]; return `<button class="path" type="button" data-pick="${k}">${ornamentSVG(P.color,"")}<strong>${P.name}</strong><span class="grade">${P.grade}</span><span class="prog">${badgeCount(k)} of 7 ornaments hung</span></button>`;
+  }).join("");
+  document.getElementById("pathDialog").showModal();
+});
+document.getElementById("pdClose").addEventListener("click", ()=>document.getElementById("pathDialog").close());
+
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify({app:"island-maker-quest-xmas", saved:new Date().toISOString(), ...state}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `island-maker-quest-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+  toast("Backup downloaded");
+});
+document.getElementById("importBtn").addEventListener("click", ()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{ mergeState(JSON.parse(r.result)); save(); route(); toast("Backup restored"); }
+    catch(err){ toast("That file isn't a Quest backup. Choose the .json file you downloaded."); }
+    e.target.value = "";
+  };
+  r.readAsText(f);
+});
+
+/* =========================================================
+   SNOW (picker hero only, respects reduced motion)
+   ========================================================= */
+let snowRAF = null;
+function startSnow(){
+  cancelAnimationFrame(snowRAF);
+  const c = document.getElementById("snow"); if(!c) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = c.getContext("2d"); let w,h,flakes;
+  const size = ()=>{ const r=c.getBoundingClientRect(); const d=window.devicePixelRatio||1; w=r.width; h=r.height; c.width=w*d; c.height=h*d; ctx.setTransform(d,0,0,d,0,0);
+    flakes = Array.from({length:Math.round(w/14)}, ()=>({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2.2+.6, s:Math.random()*.5+.25, o:Math.random()*Math.PI*2})); };
+  size(); window.addEventListener("resize", size, {once:true});
+  const tick = ()=>{
+    if(!document.body.contains(c)) return;
+    ctx.clearRect(0,0,w,h); ctx.fillStyle="rgba(255,255,255,.8)";
+    for(const f of flakes){ f.y+=f.s; f.o+=.01; f.x+=Math.sin(f.o)*.3; if(f.y>h){f.y=-4; f.x=Math.random()*w;} ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); }
+    snowRAF = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+window.addEventListener("hashchange", route);
+(async ()=>{
+  await loadState();
+  setSaveStatus(persistent);
+  route();
+})();
+</script>
